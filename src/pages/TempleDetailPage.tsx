@@ -3,24 +3,18 @@ import { motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
-  ChevronDown,
   Droplets,
   Flame,
-  Heart,
-  Info,
-  ListChecks,
   RefreshCw,
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import {
   PILLAR_ASSETS,
   getAstroVedTempleImage,
   getTempleArtwork,
 } from '../config/assets';
-import { CURRENCY_OPTIONS } from '../config/productConfig';
 import {
   getAbhishekamMediums,
   getHomaDetails,
@@ -31,13 +25,12 @@ import { Container } from '../components/common/Container';
 import { SacredImage } from '../components/common/SacredImage';
 import {
   GoldFlourish,
-  HangingLamp,
-  LotusEmblem,
   OmEmblem,
+  OrnamentalDivider,
+  TempleCardCrest,
   TrustBar,
 } from '../components/common/TempleOrnaments';
 import { ProductPrice } from '../components/products/ProductPrice';
-import { useAccount } from '../context/AccountContext';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTempleProducts } from '../hooks/useTempleProducts';
@@ -48,34 +41,37 @@ type RitualChoice = 'pooja' | 'abhishekam' | 'homa';
 
 export function TempleDetailPage() {
   const { slug = '' } = useParams();
-  const { currency, setCurrency } = useCurrency();
+  const { currency } = useCurrency();
   const { addItem } = useCart();
-  const { sankalpaProfile } = useAccount();
 
   const temple = getTempleBySlug(slug);
 
   const [activeRitual, setActiveRitual] = useState<RitualChoice>('pooja');
   const [selectedVarIdx, setSelectedVarIdx] = useState(0);
   const [selectedSubIdx, setSelectedSubIdx] = useState(0);
-  const [sankalpaNote, setSankalpaNote] = useState('');
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showStickyNav, setShowStickyNav] = useState(false);
 
   useEffect(() => {
     setActiveRitual('pooja');
     setSelectedVarIdx(0);
     setSelectedSubIdx(0);
-    setSankalpaNote(
-      [sankalpaProfile.devoteeName, sankalpaProfile.birthStar]
-        .filter(Boolean)
-        .join(' · ')
-    );
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [slug, sankalpaProfile.devoteeName, sankalpaProfile.birthStar]);
+  }, [slug]);
 
   useEffect(() => {
     setSelectedVarIdx(0);
     setSelectedSubIdx(0);
   }, [activeRitual]);
+
+  // Show sticky section navbar ONLY after user scrolls past the hero
+  useEffect(() => {
+    const onScroll = () => {
+      setShowStickyNav(window.scrollY > 360);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const {
     data: products = [],
@@ -92,7 +88,7 @@ export function TempleDetailPage() {
   );
   const activeSubVariation = hasSubVariations
     ? activeVariation?.subVariations[selectedSubIdx] ??
-      activeVariation?.subVariations[0]
+    activeVariation?.subVariations[0]
     : undefined;
 
   const resolvedPrice = useMemo(() => {
@@ -113,11 +109,18 @@ export function TempleDetailPage() {
     };
   }, [activeVariation, activeSubVariation, currency]);
 
+  const jumpToPackage = (ritual: RitualChoice) => {
+    setActiveRitual(ritual);
+    document
+      .getElementById('ritual-packages')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   if (!temple) {
     return (
       <div className="pt-32 pb-24 min-h-[70vh] flex items-center justify-center parchment-bg">
         <Container className="text-center max-w-lg">
-          <h1 className="font-display text-4xl font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
+          <h1 className="font-display text-4xl font-bold text-[#8E1A26]">
             Temple Not Found
           </h1>
           <Link
@@ -162,7 +165,6 @@ export function TempleDetailPage() {
       listPrice: resolvedPrice.listPrice,
       currencyCode: resolvedPrice.currencyCode,
       currencySymbol: resolvedPrice.currencySymbol,
-      sankalpaNote: sankalpaNote.trim() || undefined,
     });
   };
 
@@ -171,117 +173,148 @@ export function TempleDetailPage() {
     label: string;
     icon: typeof Sparkles;
   }> = [
-    { key: 'pooja', label: 'POOJA', icon: Sparkles },
-    { key: 'abhishekam', label: 'ABHISHEKAM', icon: Droplets },
-    { key: 'homa', label: 'HOMA', icon: Flame },
+      { key: 'pooja', label: 'POOJA', icon: Sparkles },
+      { key: 'abhishekam', label: 'ABHISHEKAM', icon: Droplets },
+      { key: 'homa', label: 'HOMA', icon: Flame },
+    ];
+
+  const sectionLinks = [
+    { label: 'Packages', href: '#ritual-packages' },
+    { label: 'Pooja', href: '#pooja-details' },
+    { label: 'Abhishekam', href: '#abhishekam-details' },
+    { label: 'Homa', href: '#homa-details' },
   ];
 
   return (
     <div className="parchment-bg">
-      {/* Split Hero Banner matching Image 2 (image_f330e33f.png) */}
-      <section className="relative pt-14 sky-hero-light overflow-hidden border-b-2 border-[#D4A246]/80">
-        <HangingLamp className="pointer-events-none hidden sm:block absolute left-3 top-10 w-11 h-24 z-10" />
-        <HangingLamp className="pointer-events-none hidden sm:block absolute right-3 top-10 w-11 h-24 z-10" />
+      {/* Sticky Section Navbar — hidden at top, shown only on scroll */}
+      <nav
+        aria-label="Temple sections"
+        className={`fixed top-3 inset-x-0 z-30 flex justify-center px-4 transition-all duration-300 pointer-events-none ${showStickyNav
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 -translate-y-4'
+          }`}
+      >
+        <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border-2 border-[#E5BC64] bg-[#FFF9F0]/95 px-2 py-1 shadow-lg backdrop-blur-md">
+          {sectionLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3.5 py-1.5 text-xs font-bold text-[#7E1420] hover:bg-[#FFF0D1] transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-        <Container className="relative z-10 py-10 lg:py-12">
+      {/* 1. HERO BANNER — Matched to Home Page Hero Style */}
+      <section className="relative overflow-hidden bg-[#FFF9F0] border-b-2 border-[#E5BC64]/65">
+        <Container className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-9 w-full">
           <div className="mb-4">
             <Breadcrumb
               items={[
                 { label: 'Home', to: '/' },
-                { label: 'Temples', to: '/temples' },
+                { label: 'Temples', to: '/#our-sacred-temples' },
                 { label: temple.name },
               ]}
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Mobile: Title -> Image -> Description -> CTA | Desktop: Text Left + Temple Arch Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.42 }}
-              className="lg:col-span-5 flex justify-center lg:justify-start"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="order-1 lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start"
             >
-              <div className="w-full max-w-[330px] rounded-t-[165px] rounded-b-2xl border-[3px] border-[#D4A246] bg-gradient-to-b from-[#F5D88A] via-[#C8943A] to-[#8F5F18] p-2 shadow-xl">
-                <div className="aspect-[1/1.08] w-full overflow-hidden rounded-t-[152px] rounded-b-xl border border-[#FFF4D6]/80 bg-[#4A2F1D] dark:bg-[#1E7386]">
-                  <SacredImage
-                    src={getAstroVedTempleImage(temple.slug)}
-                    fallbackSrc={getTempleArtwork(temple.slug, temple.imageKey)}
-                    alt={`${temple.name} — ${temple.deity}`}
-                    loading="eager"
-                    className="h-full w-full object-cover object-top"
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5BC64]/80 bg-[#FFF3DB] px-3.5 py-1 mb-2.5">
+                <OmEmblem className="h-5 w-5 shrink-0" />
+                <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#8E1A26]">
+                  AstroVed Temple Services
+                </span>
+              </div>
+
+              <h1 className="font-display text-[clamp(2rem,3.8vw,3.35rem)] font-bold leading-[1.08] text-[#8E1A26] text-balance">
+                {temple.name}
+              </h1>
+
+              <OrnamentalDivider className="my-2.5 w-full max-w-[240px]" />
+
+              <p className="font-display italic text-lg sm:text-xl font-semibold text-[#A46818]">
+                {temple.deity}
+              </p>
+
+              <p className="hidden lg:block mt-3 max-w-lg text-[15px] leading-relaxed text-[#523A2D]">
+                {temple.aboutDescription}
+              </p>
+
+              <div className="hidden lg:flex mt-5 items-center">
+                <a
+                  href="#ritual-packages"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full crimson-cta-gradient px-8 py-2.5 text-sm font-bold text-white whitespace-nowrap transition-transform hover:scale-[1.03]"
+                >
+                  <span>Book Your Divine Ritual</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Right: Ornate Double-Framed Temple Arch with Kalasam Crest */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="order-2 lg:col-span-6 flex flex-col items-center lg:items-end"
+            >
+              <div className="relative w-full max-w-[380px] flex flex-col items-center">
+                <div
+                  className="pointer-events-none absolute inset-4 rounded-t-[190px] rounded-b-[28px] bg-[#FFE29A]/45 blur-2xl"
+                  aria-hidden="true"
+                />
+                <div className="w-[72%] -mb-1 relative z-10">
+                  <TempleCardCrest className="w-full h-7 sm:h-8 drop-shadow-md" />
+                </div>
+                <div className="relative z-10 w-full rounded-t-[200px] rounded-b-[24px] border-[3px] border-[#D69E3A] bg-gradient-to-b from-[#FFE8AA] via-[#D89F3C] to-[#9E6A1A] p-2 shadow-[0_24px_56px_-16px_rgba(168,112,20,0.48)] ring-2 ring-[#FFE9AD]/60">
+                  <div className="overflow-hidden rounded-t-[190px] rounded-b-[16px] border-2 border-[#FFF6DE] bg-[#4A2F1D]">
+                    <SacredImage
+                      src={getAstroVedTempleImage(temple.slug)}
+                      fallbackSrc={getTempleArtwork(temple.slug, temple.imageKey)}
+                      alt={`${temple.name} — ${temple.deity}`}
+                      loading="eager"
+                      className="w-full h-auto aspect-[1/1.05] lg:max-h-[390px] object-cover object-top"
+                    />
+                  </div>
+                  <div
+                    className="mt-1.5 h-1.5 w-full rounded-full bg-gradient-to-r from-[#8C5B12] via-[#FFF1C6] to-[#8C5B12] opacity-90"
+                    aria-hidden="true"
                   />
                 </div>
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.05 }}
-              className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start"
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <OmEmblem className="h-9 w-9" />
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#7E0D1B] dark:text-[#F5D88A]">
-                  AstroVed Temple Services
-                </span>
-              </div>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.06] text-[#7E0D1B] dark:text-[#F5D88A] text-balance">
-                {temple.name}
-              </h1>
-
-              <p className="mt-2 font-display italic text-xl sm:text-2xl font-semibold text-[#162B5F] dark:text-[#FFF6E5]">
-                {temple.deity}
-              </p>
-
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3B241A] dark:text-[#E6F6F9] max-w-xl">
+            {/* Mobile Description & CTA */}
+            <div className="order-3 lg:hidden text-center flex flex-col items-center">
+              <p className="max-w-md text-[13.5px] sm:text-sm leading-relaxed text-[#523A2D]">
                 {temple.aboutDescription}
               </p>
-
               <a
                 href="#ritual-packages"
-                className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full gold-cta-gradient px-8 py-2.5 text-sm font-bold text-[#3B1E12] transition-transform hover:scale-[1.03]"
+                className="mt-4 inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full crimson-cta-gradient px-8 py-2.5 text-sm font-bold text-white whitespace-nowrap transition-transform hover:scale-[1.02]"
               >
-                Book Your Divine Ritual
+                <span>Book Your Divine Ritual</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
-            </motion.div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Anchored Sub-Nav Pill Strip matching Image 2 */}
-      <div className="py-5 parchment-bg">
-        <Container className="flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center rounded-full border-2 border-[#DEC07D] dark:border-[#E5B95E]/40 bg-[#FFF8EA] dark:bg-[#135B6B] p-1 shadow-sm">
-            {[
-              { label: 'About', href: '#temple-about', icon: LotusEmblem },
-              { label: 'Packages', href: '#ritual-packages', icon: Sparkles },
-              { label: 'Procedure', href: '#ritual-procedure', icon: ListChecks },
-              { label: 'Benefits', href: '#temple-benefits', icon: Heart },
-            ].map((item, idx) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-1 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
-                  idx === 0
-                    ? 'crimson-cta-gradient text-white'
-                    : 'text-[#5E1119] dark:text-[#FFF6E5] hover:text-[#7E0D1B] dark:hover:text-[#F5D88A]'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </Container>
-      </div>
-
-      {/* Interactive Package Configurator (POOJA / ABHISHEKAM / HOMA) matching Images 4, 5, 6 */}
-      <section id="ritual-packages" className="py-10 parchment-bg">
+      {/* 2. RITUAL PACKAGE SECTION */}
+      <section id="ritual-packages" className="py-10 parchment-bg scroll-mt-16">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#D4A246] dark:border-[#E5B95E]/45 bg-[#FFF8EA] dark:bg-[#135B6B] p-5 sm:p-8 shadow-lg">
-            {/* Centered Crimson Ribbon Title */}
+          <div className="rounded-[24px] border-2 border-[#D4A246] bg-[#FFF8EA] p-5 sm:p-8 shadow-lg">
             <div className="text-center mb-6">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -292,8 +325,7 @@ export function TempleDetailPage() {
               </div>
             </div>
 
-            {/* Ritual Type Switcher (Calls Real Live AstroVed API on click!) + Currency */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E5C98E] dark:border-[#E5B95E]/25">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pb-6 mb-6 border-b border-[#E5C98E]">
               <div
                 role="tablist"
                 aria-label="Select ritual type"
@@ -309,11 +341,10 @@ export function TempleDetailPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveRitual(tab.key)}
-                      className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer ${
-                        active
-                          ? 'crimson-cta-gradient text-white ring-2 ring-[#E5B95E]'
-                          : 'bg-[#F3DFB5] dark:bg-[#1E7386] text-[#5B2711] dark:text-[#FFF6E5] border border-[#D4A246]/70 hover:bg-[#EBD19B] dark:hover:bg-[#24869B]'
-                      }`}
+                      className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer ${active
+                        ? 'crimson-cta-gradient text-white ring-2 ring-[#E5B95E]'
+                        : 'bg-[#F3DFB5] text-[#5B2711] border border-[#D4A246]/70 hover:bg-[#EBD19B]'
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                       {tab.label}
@@ -321,56 +352,21 @@ export function TempleDetailPage() {
                   );
                 })}
               </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <label
-                  htmlFor="detail-currency"
-                  className="text-xs font-semibold text-[#5E3A22] dark:text-[#F5D88A]"
-                >
-                  Currency
-                </label>
-                <select
-                  id="detail-currency"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value as typeof currency)}
-                  className="h-10 rounded-full border border-[#D4A246] bg-white dark:bg-[#1E7386] px-4 text-xs font-bold text-[#3B1E12] dark:text-[#FFF6E5] cursor-pointer"
-                >
-                  {CURRENCY_OPTIONS.map((opt) => (
-                    <option key={opt.code} value={opt.code}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
 
-            {!temple.hasVerifiedDirectApi && (
-              <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-[#DFC07F] dark:border-[#E5B95E]/35 bg-[#FBF0D9] dark:bg-[#196B7D] p-3.5 text-xs text-[#4A3224] dark:text-[#E2F5F8]">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#7E0D1B] dark:text-[#F5D88A]" />
-                <span>
-                  Showing live AstroVed pricing &amp; variation packages for{' '}
-                  <strong>{activeRitual.toUpperCase()}</strong> in {currency}. Connect direct product IDs for {temple.name} in <code className="px-1 rounded bg-white/60 dark:bg-white/10">src/config/templeConfig.ts</code> when ready.
-                </span>
-              </div>
-            )}
-
-            {/* Dynamic Live API Variations Panel */}
             {isLoading ? (
               <div className="py-12 text-center animate-pulse space-y-4">
-                <div className="h-6 w-56 mx-auto rounded bg-[#EEDAB0] dark:bg-[#217C90]" />
+                <div className="h-6 w-56 mx-auto rounded bg-[#EEDAB0]" />
                 <div className="flex flex-wrap justify-center gap-3">
                   {Array.from({ length: 6 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-11 w-28 rounded-lg bg-[#F3E2BC] dark:bg-[#217C90]"
-                    />
+                    <div key={i} className="h-11 w-28 rounded-lg bg-[#F3E2BC]" />
                   ))}
                 </div>
               </div>
             ) : isError ? (
               <div className="py-10 text-center space-y-3">
-                <AlertCircle className="h-7 w-7 mx-auto text-[#7E0D1B] dark:text-[#F5D88A]" />
-                <p className="text-sm font-semibold text-[#5E1119] dark:text-[#FFF6E5]">
+                <AlertCircle className="h-7 w-7 mx-auto text-[#7E0D1B]" />
+                <p className="text-sm font-semibold text-[#5E1119]">
                   {error instanceof Error
                     ? error.message
                     : 'Unable to fetch live AstroVed pricing.'}
@@ -388,10 +384,10 @@ export function TempleDetailPage() {
               <div className="space-y-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7E0D1B]">
                       {activeProduct.productName}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6B4A35] dark:text-[#D4EEF3]">
+                    <p className="mt-1 text-xs text-[#6B4A35]">
                       {activeProduct.departmentName} · Product #{activeProduct.productId}
                     </p>
                   </div>
@@ -404,10 +400,9 @@ export function TempleDetailPage() {
                   />
                 </div>
 
-                {/* Primary Radio Package Chips matching Image 4 */}
                 {activeVariation && (
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#5B2711] dark:text-[#F5D88A] mb-3">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#5B2711] mb-3">
                       {hasSubVariations
                         ? `1. Select ${activeVariation.typeName || 'Offering Medium'}`
                         : `Select ${activeVariation.typeName || 'Package Duration'}`}
@@ -423,21 +418,17 @@ export function TempleDetailPage() {
                               setSelectedVarIdx(idx);
                               setSelectedSubIdx(0);
                             }}
-                            className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${
-                              selected
-                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
-                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
-                            }`}
+                            className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${selected
+                              ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white'
+                              : 'border-[#DFC07F] bg-white text-[#4B2314] hover:border-[#7E0D1B]'
+                              }`}
                           >
                             <span
-                              className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 flex items-center justify-center ${
-                                selected
-                                  ? 'border-white dark:border-[#0B3A46]'
-                                  : 'border-[#B8893A] dark:border-[#E5B95E]'
-                              }`}
+                              className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 flex items-center justify-center ${selected ? 'border-white' : 'border-[#B8893A]'
+                                }`}
                             >
                               {selected && (
-                                <span className="h-1.5 w-1.5 rounded-full bg-white dark:bg-[#0B3A46]" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-white" />
                               )}
                             </span>
                             <span className="truncate">{v.name}</span>
@@ -448,10 +439,9 @@ export function TempleDetailPage() {
                   </div>
                 )}
 
-                {/* Secondary Duration Radio Chips for Abhishekam */}
                 {hasSubVariations && activeVariation && (
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#5B2711] dark:text-[#F5D88A] mb-3">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#5B2711] mb-3">
                       2. Select {activeVariation.subVariations[0]?.typeName || 'Days to Perform'}
                     </p>
                     <div className="flex flex-wrap gap-2.5">
@@ -462,11 +452,10 @@ export function TempleDetailPage() {
                             key={sv.subVariationId}
                             type="button"
                             onClick={() => setSelectedSubIdx(idx)}
-                            className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold tabular-nums transition-all cursor-pointer ${
-                              selected
-                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
-                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B]'
-                            }`}
+                            className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold tabular-nums transition-all cursor-pointer ${selected
+                              ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white'
+                              : 'border-[#DFC07F] bg-white text-[#4B2314] hover:border-[#7E0D1B]'
+                              }`}
                           >
                             {sv.name}
                           </button>
@@ -476,24 +465,7 @@ export function TempleDetailPage() {
                   </div>
                 )}
 
-                {/* Sankalpa + Live Price + Add to Cart Bar */}
-                <div className="pt-5 border-t border-[#E5C98E] dark:border-[#E5B95E]/25 flex flex-col md:flex-row items-stretch md:items-end gap-4">
-                  <div className="flex-1">
-                    <label
-                      htmlFor="sankalpaInput"
-                      className="block text-xs font-bold text-[#5B2711] dark:text-[#F5D88A] mb-1.5"
-                    >
-                      Sankalpa Name &amp; Birth Star (Optional)
-                    </label>
-                    <input
-                      id="sankalpaInput"
-                      value={sankalpaNote}
-                      onChange={(e) => setSankalpaNote(e.target.value)}
-                      placeholder="e.g., Arjun Kumar · Ashwini"
-                      className="w-full h-11 rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 bg-white dark:bg-[#196B7D] px-3.5 text-sm text-[#2B1A13] dark:text-[#FFF6E5] placeholder:text-[#8E7768] dark:placeholder:text-[#B5DDE5]"
-                    />
-                  </div>
-
+                <div className="pt-5 border-t border-[#E5C98E] flex justify-end">
                   <button
                     type="button"
                     onClick={handleAddToCart}
@@ -510,259 +482,206 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
-      {/* About Temple Section matching Image 2 */}
-      <section id="temple-about" className="py-10 parchment-bg">
+      {/* 3. POOJA EXPLANATION SECTION */}
+      <section id="pooja-details" className="py-8 parchment-bg scroll-mt-16">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                About {temple.name}
-              </h2>
-              <p className="text-[15px] leading-[1.75] text-[#352017] dark:text-[#E6F6F9]">
-                {temple.aboutDescription}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-6 text-xs font-bold text-[#6E3B1D] dark:text-[#F5D88A]">
-                <span>{temple.tradition}</span>
-                <span>·</span>
-                <span>{temple.location}</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border-2 border-[#D4A246] shadow-lg">
-                <img
-                  src={PILLAR_ASSETS.aboutTempleGopuram}
-                  alt={temple.name}
-                  className="w-full h-auto aspect-[16/9] object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Dynamic Ritual Procedure & Detailed Explanation matching Images 5 & 6 */}
-      <section id="ritual-procedure" className="py-10 parchment-bg">
-        <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] p-6 sm:p-8 shadow-md space-y-6">
+          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
                 <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
-                  {activeRitual === 'abhishekam'
-                    ? `${shortDeity} Abhishekam Details`
-                    : activeRitual === 'homa'
-                      ? `${shortDeity} Homa Details`
-                      : `${shortDeity} Pooja Procedure`}
+                  {shortDeity} Pooja Procedure
                 </span>
                 <GoldFlourish className="hidden sm:block h-5 w-10" flip />
               </div>
             </div>
 
-            {activeRitual === 'abhishekam' && (
-              <div className="space-y-5">
-                {abhishekamMediums.map((item) => (
-                  <div
-                    key={item.name}
-                    className="pb-4 border-b border-[#EAD2A2] dark:border-[#E5B95E]/20 last:border-b-0 last:pb-0"
-                  >
-                    <h3 className="text-base font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeRitual === 'homa' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                    {homaInfo.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
-                    {homaInfo.intro}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-base font-bold text-[#162B5F] dark:text-[#F5D88A] mb-3">
-                    Frequency of the Homa
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {homaInfo.frequencies.map((freq) => (
-                      <div
-                        key={freq.label}
-                        className="rounded-xl border border-[#E5C98E] dark:border-[#E5B95E]/25 bg-white dark:bg-[#196B7D] p-4"
-                      >
-                        <p className="text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                          {freq.label}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <h2 className="text-lg sm:text-xl font-bold text-[#7E0D1B]">
+                  {poojaInfo.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-[#3D261A]">
+                  {poojaInfo.intro}
+                </p>
+                <div className="space-y-3 pt-1">
+                  {poojaInfo.steps.map((step, i) => (
+                    <div key={step.title} className="flex gap-3">
+                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full gold-cta-gradient text-xs font-bold text-[#3B1E12] tabular-nums">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="text-sm font-bold text-[#2B1B14]">
+                          {step.title}
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#E6F6F9]">
-                          {freq.detail}
+                        <p className="text-xs leading-relaxed text-[#4B3224]">
+                          {step.detail}
                         </p>
                       </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  <div className="lg:col-span-7 space-y-2">
-                    <h4 className="text-base font-bold text-[#162B5F] dark:text-[#F5D88A]">
-                      Benefits of {shortDeity} Homa
-                    </h4>
-                    <ul className="space-y-1.5 text-sm text-[#3D261A] dark:text-[#E6F6F9] list-disc pl-5">
-                      {homaInfo.benefits.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                    <p className="pt-3 text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                      Mantra: <span className="font-display italic text-lg">{homaInfo.mantra}</span>
-                    </p>
-                    <p className="pt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#CAE9EF]">
-                      <strong>What you receive:</strong> {homaInfo.receiveNote}
-                    </p>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <div className="overflow-hidden rounded-xl border-2 border-[#D4A246]">
-                      <img
-                        src={PILLAR_ASSETS.ritualProcedurePhoto}
-                        alt="Priest performing traditional temple ritual"
-                        className="w-full h-auto object-cover"
-                      />
                     </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-            )}
 
-            {activeRitual === 'pooja' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <h3 className="text-lg font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                    {poojaInfo.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
-                    {poojaInfo.intro}
-                  </p>
-                  <div className="space-y-3 pt-1">
-                    {poojaInfo.steps.map((step, i) => (
-                      <div key={step.title} className="flex gap-3">
-                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full gold-cta-gradient text-xs font-bold text-[#3B1E12] tabular-nums">
-                          {i + 1}
-                        </span>
-                        <div>
-                          <p className="text-sm font-bold text-[#162B5F] dark:text-[#F5D88A]">
-                            {step.title}
-                          </p>
-                          <p className="text-xs leading-relaxed text-[#4B3224] dark:text-[#E6F6F9]">
-                            {step.detail}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-xl border-2 border-[#D4A246]">
-                    <img
-                      src={PILLAR_ASSETS.ritualProcedurePhoto}
-                      alt="Vedic temple Pooja procedure"
-                      className="w-full h-auto object-cover"
-                    />
-                  </div>
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border-2 border-[#D4A246] shadow-md">
+                  <img
+                    src={PILLAR_ASSETS.ritualProcedurePhoto}
+                    alt={`${shortDeity} Pooja procedure`}
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
               </div>
-            )}
+            </div>
+
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => jumpToPackage('pooja')}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full crimson-cta-gradient px-8 py-2.5 text-sm font-bold text-white cursor-pointer transition-transform hover:scale-[1.03]"
+              >
+                Start Your Pooja Ritual
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Benefits of Worship Medallion Panel matching Image 2 */}
-      <section id="temple-benefits" className="py-10 parchment-bg">
+      {/* 4. ABHISHEKAM EXPLANATION SECTION */}
+      <section id="abhishekam-details" className="py-8 parchment-bg scroll-mt-16">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] p-6 sm:p-8 shadow-md">
-            <div className="text-center mb-7">
+          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
+            <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
                 <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
-                  Benefits of {shortDeity} Worship
+                  {shortDeity} Abhishekam Details
                 </span>
                 <GoldFlourish className="hidden sm:block h-5 w-10" flip />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E6CB90] dark:divide-[#E5B95E]/25">
-              {temple.benefits.map((b) => (
-                <div key={b.title} className="px-5 py-4 text-center flex flex-col items-center">
-                  <div className="h-14 w-14 rounded-full bg-[#F5D692]/80 dark:bg-[#217C90] border border-[#D4A246] flex items-center justify-center text-[#7E0D1B] dark:text-[#F5D88A] mb-3">
-                    <LotusEmblem className="h-6 w-8" />
-                  </div>
-                  <h3 className="text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
-                    {b.title}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {abhishekamMediums.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-xl border border-[#E5C98E] bg-white p-4 shadow-xs"
+                >
+                  <h3 className="text-sm sm:text-base font-bold text-[#7E0D1B]">
+                    {item.name}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4C3428] dark:text-[#E6F6F9]">
-                    {b.description}
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3D261A]">
+                    {item.description}
                   </p>
                 </div>
               ))}
             </div>
+
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => jumpToPackage('abhishekam')}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full crimson-cta-gradient px-8 py-2.5 text-sm font-bold text-white cursor-pointer transition-transform hover:scale-[1.03]"
+              >
+                Start Your Abhishekam Ritual
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* FAQ Accordion */}
-      <section className="py-8 parchment-bg">
-        <Container className="max-w-4xl">
-          <div className="text-center mb-6">
-            <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl font-bold text-[#FBE09B]">
-              Frequently Asked Questions
-            </span>
-          </div>
-          <div className="divide-y divide-[#E5C98E] dark:divide-[#E5B95E]/25 rounded-2xl border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] overflow-hidden">
-            {temple.faqs.map((faq, idx) => {
-              const open = openFaq === idx;
-              return (
-                <div key={faq.question}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(open ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+      {/* 5. HOMA EXPLANATION SECTION */}
+      <section id="homa-details" className="py-8 parchment-bg scroll-mt-16">
+        <Container>
+          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
+            <div className="text-center">
+              <div className="inline-flex items-center gap-3">
+                <GoldFlourish className="hidden sm:block h-5 w-10" />
+                <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
+                  {shortDeity} Homa Details
+                </span>
+                <GoldFlourish className="hidden sm:block h-5 w-10" flip />
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-[#7E0D1B]">
+                {homaInfo.title}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#3D261A]">
+                {homaInfo.intro}
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-base font-bold text-[#2B1B14] mb-3">
+                Frequency of the Homa
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {homaInfo.frequencies.map((freq) => (
+                  <div
+                    key={freq.label}
+                    className="rounded-xl border border-[#E5C98E] bg-white p-4"
                   >
-                    <span className="text-sm font-bold text-[#162B5F] dark:text-[#FFF6E5]">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#7E0D1B] dark:text-[#F5D88A] transition-transform ${
-                        open ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-5 pb-4 text-xs sm:text-sm leading-relaxed text-[#4C3428] dark:text-[#E6F6F9]">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    <p className="text-sm font-bold text-[#7E0D1B]">
+                      {freq.label}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4B3224]">
+                      {freq.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-2">
+                <h3 className="text-base font-bold text-[#2B1B14]">
+                  Benefits of {shortDeity} Homa
+                </h3>
+                <ul className="space-y-1.5 text-sm text-[#3D261A] list-disc pl-5">
+                  {homaInfo.benefits.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+                <p className="pt-3 text-sm font-bold text-[#7E0D1B]">
+                  Mantra:{' '}
+                  <span className="font-display italic text-lg text-[#A46818]">
+                    {homaInfo.mantra}
+                  </span>
+                </p>
+                <p className="pt-1 text-xs leading-relaxed text-[#4B3224]">
+                  <strong>What you receive:</strong> {homaInfo.receiveNote}
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border-2 border-[#D4A246] shadow-md">
+                  <img
+                    src={PILLAR_ASSETS.ritualProcedurePhoto}
+                    alt={`${shortDeity} Homa fire lab`}
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
-              );
-            })}
+              </div>
+            </div>
+
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => jumpToPackage('homa')}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full crimson-cta-gradient px-8 py-2.5 text-sm font-bold text-white cursor-pointer transition-transform hover:scale-[1.03]"
+              >
+                Start Your Homa Ritual
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </Container>
       </section>
 
+      {/* Common Trust Bar */}
       <div className="py-10">
         <TrustBar />
       </div>

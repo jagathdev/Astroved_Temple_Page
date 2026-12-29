@@ -10,6 +10,7 @@ import { HomeHeroSection } from '../components/home/HomeHeroSection';
 import { SacredTemplesSection } from '../components/home/SacredTemplesSection';
 import { WhyChooseSection } from '../components/home/WhyChooseSection';
 import { FaqSection } from '../components/home/FaqSection';
+import { TrustBar } from '../components/common/TempleOrnaments';
 
 export function HomePage() {
   const [featuredTemples, setFeaturedTemples] =
@@ -102,6 +103,10 @@ export function HomePage() {
       <WhyChooseSection />
 
       <FaqSection />
+
+      <div className="pb-12 pt-2">
+        <TrustBar />
+      </div>
     </div>
   );
 }

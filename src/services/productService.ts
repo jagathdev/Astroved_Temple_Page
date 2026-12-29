@@ -1,4 +1,4 @@
-import { httpClient } from './httpClient';
+import axios from 'axios';
 import { GLOBAL_RITUAL_PRODUCT_IDS } from '../config/productConfig';
 import type {
   RitualCategory,
@@ -6,23 +6,132 @@ import type {
   TempleProduct,
 } from '../types/product';
 
-interface RawNormalizedProduct {
-  productId: number;
-  productName: string;
-  modelNumber: string;
-  departmentName: string;
-  imageUrl: string;
-  shortDescription: string;
-  longDescription: string;
-  active: boolean;
-  isFeatured: boolean;
-  hasFreeShipping: boolean;
-  variations: TempleProduct['variations'];
-  fetchedAt: string;
+const DEFAULT_API_BASE_URL =
+  'https://webservice.astroved.com/api/product/GetProductsByProductId';
+
+function getApiBaseUrl(): string {
+  const envUrl = import.meta.env.VITE_ASTROVED_API_BASE_URL?.trim();
+  return (envUrl || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
+}
+
+function stripHtml(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n\s*\n+/g, '\n\n')
+    .trim();
+}
+
+function sanitizeImageUrl(url: unknown): string {
+  if (typeof url !== 'string' || !url.trim()) return '';
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.protocol === 'http:'
+        ? url.trim().replace(/^http:\/\//i, 'https://')
+        : parsed.toString();
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function normalizeUpstreamProduct(
+  raw: Record<string, unknown>,
+  currency: SupportedCurrency
+) {
+  const variationsRaw = Array.isArray(raw.Variations) ? raw.Variations : [];
+
+  const variations = variationsRaw
+    .filter((v): v is Record<string, unknown> => Boolean(v && typeof v === 'object'))
+    .filter((v) => v.Ishidden !== true)
+    .map((v) => {
+      const subRaw = Array.isArray(v.SubVariations) ? v.SubVariations : [];
+      const subVariations = subRaw
+        .filter((sv): sv is Record<string, unknown> => Boolean(sv && typeof sv === 'object'))
+        .map((sv) => ({
+          subVariationId: String(sv.SubVariationId ?? ''),
+          name:
+            typeof sv.SubVariationName === 'string'
+              ? sv.SubVariationName.trim()
+              : '',
+          typeName:
+            typeof sv.VariationTypeName === 'string'
+              ? sv.VariationTypeName.trim()
+              : 'Duration',
+          listPrice: typeof sv.ListModifier === 'number' ? sv.ListModifier : null,
+          sellingPrice:
+            typeof sv.SellingModifier === 'number' ? sv.SellingModifier : null,
+          currencyCode:
+            typeof sv.CurrencyCode === 'string' && sv.CurrencyCode
+              ? sv.CurrencyCode
+              : currency,
+          currencySymbol:
+            typeof sv.CurrencySymbol === 'string' && sv.CurrencySymbol
+              ? sv.CurrencySymbol
+              : currency === 'INR'
+                ? '₹'
+                : 'US $',
+        }))
+        .filter((sv) => sv.name.length > 0);
+
+      return {
+        variationId: String(v.VariationId ?? ''),
+        name: typeof v.VariationName === 'string' ? v.VariationName.trim() : '',
+        typeName:
+          typeof v.VariationTypeName === 'string'
+            ? v.VariationTypeName.trim()
+            : 'Package',
+        listPrice: typeof v.ListModifier === 'number' ? v.ListModifier : null,
+        sellingPrice:
+          typeof v.SellingModifier === 'number' ? v.SellingModifier : null,
+        currencyCode:
+          typeof v.CurrencyCode === 'string' && v.CurrencyCode
+            ? v.CurrencyCode
+            : currency,
+        currencySymbol:
+          typeof v.CurrencySymbol === 'string' && v.CurrencySymbol
+            ? v.CurrencySymbol
+            : currency === 'INR'
+              ? '₹'
+              : 'US $',
+        imageUrl: sanitizeImageUrl(v.ImageURL),
+        subVariations,
+      };
+    })
+    .filter((v) => v.name.length > 0);
+
+  return {
+    productId: Number(raw.ProductId) || 0,
+    productName: typeof raw.ProductName === 'string' ? raw.ProductName.trim() : '',
+    modelNumber: typeof raw.ModelNumber === 'string' ? raw.ModelNumber.trim() : '',
+    departmentName:
+      typeof raw.DepartmentName === 'string' ? raw.DepartmentName.trim() : '',
+    imageUrl: sanitizeImageUrl(raw.ImageUrl),
+    shortDescription: stripHtml(raw.ShortDescription),
+    longDescription: stripHtml(raw.LongDescription),
+    active: Boolean(raw.Active),
+    isFeatured: Boolean(raw.IsFeatured),
+    hasFreeShipping: Boolean(raw.HasFreeShipping),
+    variations,
+    fetchedAt: new Date().toISOString(),
+  };
 }
 
 function inferCategory(
-  product: RawNormalizedProduct,
+  product: { modelNumber: string },
   fallback: RitualCategory
 ): RitualCategory {
   const model = product.modelNumber.toLowerCase();
@@ -44,16 +153,22 @@ export async function getProductsByProductId(
   const currency = options?.currency ?? 'INR';
   const categoryHint = options?.categoryHint ?? 'pooja';
 
-  const { data } = await httpClient.get<RawNormalizedProduct>(
-    `/products/${productId}`,
-    {
-      params: { locale, currency },
-    }
-  );
+  const url = `${getApiBaseUrl()}/${encodeURIComponent(productId)}/${encodeURIComponent(locale)}/${encodeURIComponent(currency)}/1`;
+
+  const { data } = await axios.get<Record<string, unknown>>(url, {
+    timeout: 12000,
+    headers: { Accept: 'application/json' },
+  });
+
+  if (!data || typeof data !== 'object' || !data.ProductId) {
+    throw new Error('Product not found in AstroVed catalog.');
+  }
+
+  const normalized = normalizeUpstreamProduct(data, currency);
 
   return {
-    ...data,
-    category: inferCategory(data, categoryHint),
+    ...normalized,
+    category: inferCategory(normalized, categoryHint),
   };
 }
 

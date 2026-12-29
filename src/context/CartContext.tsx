@@ -137,7 +137,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
 
     toast.success(`Added to cart: ${item.productName}`);
-    setIsOpen(true);
 
     setRemoteCart((prev) => ({ ...prev, isSyncing: true, error: null }));
     void addToAstroVedRemoteCart({

@@ -82,11 +82,10 @@ export function RitualCategoryPage() {
                   <Link
                     key={item.key}
                     to={`/rituals/${item.key}`}
-                    className={`min-h-[40px] inline-flex items-center rounded-full px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                      active
-                        ? 'crimson-cta-gradient text-white'
-                        : 'bg-[#FFF8EA] dark:bg-[#196B7D] text-[#5B1A1F] dark:text-[#FFF6E5] border border-[#DEC07D] dark:border-[#E5B95E]/30 hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
-                    }`}
+                    className={`min-h-[40px] inline-flex items-center rounded-full px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${active
+                      ? 'crimson-cta-gradient text-white'
+                      : 'bg-[#FFF8EA] dark:bg-[#196B7D] text-[#5B1A1F] dark:text-[#FFF6E5] border border-[#DEC07D] dark:border-[#E5B95E]/30 hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
+                      }`}
                   >
                     {item.title}
                   </Link>
@@ -138,7 +137,7 @@ export function RitualCategoryPage() {
           selectedProduct?.productName.toLowerCase().includes('lakshmi')
             ? 'lakshmi-narayan'
             : selectedProduct?.productName.toLowerCase().includes('vyasa') ||
-                selectedProduct?.productName.toLowerCase().includes('draup')
+              selectedProduct?.productName.toLowerCase().includes('draup')
               ? 'vyasa-draupadi'
               : 'ketu'
         }
@@ -146,7 +145,7 @@ export function RitualCategoryPage() {
           selectedProduct?.productName.toLowerCase().includes('lakshmi')
             ? 'Lakshmi Narayana Temple'
             : selectedProduct?.productName.toLowerCase().includes('vyasa') ||
-                selectedProduct?.productName.toLowerCase().includes('draup')
+              selectedProduct?.productName.toLowerCase().includes('draup')
               ? 'Vyasa Draupadi Temple'
               : 'Ketu Bhagavan Temple'
         }
