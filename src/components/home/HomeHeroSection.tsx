@@ -20,7 +20,7 @@ export function HomeHeroSection({
 }: HomeHeroSectionProps) {
   return (
     <section
-      className="relative overflow-hidden bg-[#FFF9F0] border-b-2 border-[#E5BC64]/65"
+      className="relative overflow-hidden bg-[#FFF9F0]"
       style={{
         paddingTop: 'max(0.5rem, env(safe-area-inset-top))',
       }}

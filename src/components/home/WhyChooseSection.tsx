@@ -89,7 +89,7 @@ function PromiseIcon({ type }: { type: PromiseItem['icon'] }) {
 
 export function WhyChooseSection() {
   return (
-    <section className="py-16 lg:py-22 bg-[#FFF3DB]/75 dark:bg-[#135B6B]/85 border-y-2 border-[#E5BC64]/60 dark:border-[#F6CB6B]/35">
+    <section className="py-10 lg:py-12 bg-[#FFF3DB]/75">
       <Container className="px-3 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-14">
           <div className="flex items-center justify-center gap-3">

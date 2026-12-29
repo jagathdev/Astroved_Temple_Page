@@ -1,5 +1,4 @@
 import { ASTROVED_TEMPLE_IMAGES } from './astrovedImages';
-import heroSanctumCorridorImg from '../assets/images/hero_sanctum_corridor_1798540665408.jpg';
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
@@ -11,7 +10,6 @@ export function withBase(assetPath: string): string {
 
 export const GENERATED_ASSETS = {
   heroTempleSunrise: withBase('/src/assets/images/hero_temple_sunrise_1798459034054.jpg'),
-  heroSanctumCorridor: heroSanctumCorridorImg,
   categoryAbhishekam: withBase('/src/assets/images/category_abhishekam_1798459034359.jpg'),
   categoryHoma: withBase('/src/assets/images/category_homa_1798459034708.jpg'),
   categoryPooja: withBase('/src/assets/images/category_pooja_1798459036455.jpg'),
@@ -32,8 +30,7 @@ export const PILLAR_ASSETS = {
 } as const;
 
 export const TEMPLE_ART = {
-  heroCholaTempleHd: withBase('/assets/aistudio/image_a75226f3.png'),
-  heroCholaPalms: withBase('/assets/aistudio/image_2fba3f7c.png'),
+  heroCholaTempleHd: withBase('/assets/temple-art/hero_chola_temple_hd.jpg'),
   heroGopuramDeity: withBase('/assets/temple-art/hero_gopuram_deity.jpg'),
   ketuArchDeity: withBase('/assets/temple-art/ketu_arch_deity.jpg'),
   ketuMeditation: withBase('/assets/temple-art/ketu_meditation.jpg'),

@@ -20,7 +20,6 @@ import {
   getHomaDetails,
   getPoojaDetails,
 } from '../config/ritualDetailsConfig';
-import { Breadcrumb } from '../components/common/Breadcrumb';
 import { Container } from '../components/common/Container';
 import { SacredImage } from '../components/common/SacredImage';
 import {
@@ -30,6 +29,7 @@ import {
   TempleCardCrest,
   TrustBar,
 } from '../components/common/TempleOrnaments';
+import { SectionSplit } from '../components/home/SectionSplit';
 import { ProductPrice } from '../components/products/ProductPrice';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
@@ -209,18 +209,8 @@ export function TempleDetailPage() {
       </nav>
 
       {/* 1. HERO BANNER — Matched to Home Page Hero Style */}
-      <section className="relative overflow-hidden bg-[#FFF9F0] border-b-2 border-[#E5BC64]/65">
-        <Container className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-9 w-full">
-          <div className="mb-4">
-            <Breadcrumb
-              items={[
-                { label: 'Home', to: '/' },
-                { label: 'Temples', to: '/#our-sacred-temples' },
-                { label: temple.name },
-              ]}
-            />
-          </div>
-
+      <section className="relative overflow-hidden bg-[#FFF9F0] pt-10 lg:pt-8">
+        <Container className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 w-full">
           {/* Mobile: Title -> Image -> Description -> CTA | Desktop: Text Left + Temple Arch Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
             <motion.div
@@ -311,8 +301,10 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
+      <SectionSplit />
+
       {/* 2. RITUAL PACKAGE SECTION */}
-      <section id="ritual-packages" className="py-10 parchment-bg scroll-mt-16">
+      <section id="ritual-packages" className="py-8 sm:py-10 parchment-bg scroll-mt-16">
         <Container>
           <div className="rounded-[24px] border-2 border-[#D4A246] bg-[#FFF8EA] p-5 sm:p-8 shadow-lg">
             <div className="text-center mb-6">
@@ -482,10 +474,12 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
+      <SectionSplit />
+
       {/* 3. POOJA EXPLANATION SECTION */}
-      <section id="pooja-details" className="py-8 parchment-bg scroll-mt-16">
+      <section id="pooja-details" className="py-8 sm:py-10 bg-[#FFF3DB]/45 scroll-mt-16">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
+          <div className="py-2 sm:py-4 space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -548,10 +542,12 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
+      <SectionSplit />
+
       {/* 4. ABHISHEKAM EXPLANATION SECTION */}
-      <section id="abhishekam-details" className="py-8 parchment-bg scroll-mt-16">
+      <section id="abhishekam-details" className="py-8 sm:py-10 parchment-bg scroll-mt-16">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
+          <div className="py-2 sm:py-4 space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -592,10 +588,12 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
+      <SectionSplit />
+
       {/* 5. HOMA EXPLANATION SECTION */}
-      <section id="homa-details" className="py-8 parchment-bg scroll-mt-16">
+      <section id="homa-details" className="py-8 sm:py-10 bg-[#FFF3DB]/45 scroll-mt-16">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] bg-[#FFF8EA] p-6 sm:p-8 shadow-md space-y-6">
+          <div className="py-2 sm:py-4 space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -681,8 +679,10 @@ export function TempleDetailPage() {
         </Container>
       </section>
 
+      <SectionSplit />
+
       {/* Common Trust Bar */}
-      <div className="py-10">
+      <div className="pb-10 pt-4">
         <TrustBar />
       </div>
     </div>

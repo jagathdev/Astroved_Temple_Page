@@ -43,14 +43,25 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5 text-left cursor-pointer"
                 >
-                  <span className="font-display text-[15px] sm:text-[17px] font-semibold text-[#2B1B14] dark:text-[#FFF9EE] leading-snug">
-                    {faq.question}
-                  </span>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums transition-colors duration-200 ${
+                        isOpen
+                          ? 'gold-cta-gradient text-[#3B180E]'
+                          : 'bg-[#FFF3DB] text-[#8E1A26] border border-[#E5BC64]/80'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-display text-[15px] sm:text-[17px] font-semibold text-[#2B1B14] leading-snug">
+                      {faq.question}
+                    </span>
+                  </div>
                   <span
                     className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
                       isOpen
-                        ? 'crimson-cta-gradient text-white dark:bg-none dark:bg-[#F6CB6B] dark:text-[#0B3A46]'
-                        : 'bg-[#FFF3DB] text-[#8E1A26] dark:bg-[#135B6B] dark:text-[#FFE08A]'
+                        ? 'crimson-cta-gradient text-white'
+                        : 'bg-[#FFF3DB] text-[#8E1A26]'
                     }`}
                   >
                     {isOpen ? (
@@ -69,7 +80,7 @@ export function FaqSection() {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 sm:px-7 pb-5 text-xs sm:text-sm leading-relaxed text-[#523A2D] dark:text-[#E2F5F8]">
+                      <p className="pl-[68px] sm:pl-[76px] pr-5 sm:pr-7 pb-5 text-xs sm:text-sm leading-relaxed text-[#523A2D]">
                         {faq.answer}
                       </p>
                     </motion.div>

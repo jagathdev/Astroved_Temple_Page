@@ -133,4 +133,19 @@ export const HOME_FAQS: HomeFaqItem[] = [
     answer:
       'Tap the Explore All Temples button in the hero or below the featured shrines to expand all 49 temples right on this page, or type any deity or temple name in the search box.',
   },
+  {
+    question: 'What is the difference between Pooja, Abhishekam, and Homa?',
+    answer:
+      'Pooja involves Vedic chanting and flower/lamp offerings to invoke a deity’s blessings. Abhishekam is a sacred hydration ceremony bathing the deity with water, milk, honey, or sandalwood paste. Homa is a sacred fire lab where offerings are made into consecrated fire accompanied by Vedic mantras.',
+  },
+  {
+    question: 'When will my ritual be performed after booking?',
+    answer:
+      'Once your booking is confirmed, our temple priests schedule and perform the ritual on the auspicious day or across the duration you selected (single day, 7 days, 48 days, or up to 365 days).',
+  },
+  {
+    question: 'Will I receive updates or Prasad after the ritual?',
+    answer:
+      'Yes. Depending on the selected service package, devotees receive ritual completion updates and consecrated Prasad (sacred ash, kumkum, or offerings) as per temple availability.',
+  },
 ];

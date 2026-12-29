@@ -10,6 +10,7 @@ import { HomeHeroSection } from '../components/home/HomeHeroSection';
 import { SacredTemplesSection } from '../components/home/SacredTemplesSection';
 import { WhyChooseSection } from '../components/home/WhyChooseSection';
 import { FaqSection } from '../components/home/FaqSection';
+import { SectionSplit } from '../components/home/SectionSplit';
 import { TrustBar } from '../components/common/TempleOrnaments';
 
 export function HomePage() {
@@ -91,6 +92,8 @@ export function HomePage() {
         onExploreTemples={handleExploreTemples}
       />
 
+      <SectionSplit />
+
       <SacredTemplesSection
         temples={displayedTemples}
         totalCount={allTemplesList.length}
@@ -100,11 +103,17 @@ export function HomePage() {
         onToggleShowAll={handleToggleShowAll}
       />
 
+      <SectionSplit />
+
       <WhyChooseSection />
+
+      <SectionSplit />
 
       <FaqSection />
 
-      <div className="pb-12 pt-2">
+      <SectionSplit />
+
+      <div className="pb-10 pt-4">
         <TrustBar />
       </div>
     </div>
