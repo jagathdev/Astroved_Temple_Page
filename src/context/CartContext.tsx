@@ -1,12 +1,33 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 import {
+  ASTROVED_SHOPPING_CART_URL,
+  addToAstroVedRemoteCart,
+  clearAstroVedRemoteCartSession,
   clearStoredCart,
+  fetchAstroVedRemoteCart,
   loadStoredCart,
   saveStoredCart,
 } from '../services/cartService';
 import type { CartItem } from '../types/cart';
+
+interface RemoteCartState {
+  remoteTotalText: string;
+  remoteSyncedCount: number;
+  remoteCartUrl: string;
+  upstreamReachable: boolean;
+  isSyncing: boolean;
+  lastSyncedAt: string | null;
+  error: string | null;
+}
 
 interface CartContextValue {
   items: CartItem[];
@@ -17,6 +38,8 @@ interface CartContextValue {
   updateQuantity: (cartKey: string, quantity: number) => void;
   removeItem: (cartKey: string) => void;
   clearCart: () => void;
+  syncRemoteCart: () => Promise<void>;
+  remoteCart: RemoteCartState;
   totalCount: number;
   subtotal: number;
   primaryCurrencyCode: string;
@@ -28,10 +51,63 @@ const CartContext = createContext<CartContextValue | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(loadStoredCart);
   const [isOpen, setIsOpen] = useState(false);
+  const [remoteCart, setRemoteCart] = useState<RemoteCartState>({
+    remoteTotalText: '',
+    remoteSyncedCount: 0,
+    remoteCartUrl: ASTROVED_SHOPPING_CART_URL,
+    upstreamReachable: false,
+    isSyncing: false,
+    lastSyncedAt: null,
+    error: null,
+  });
 
   useEffect(() => {
     saveStoredCart(items);
   }, [items]);
+
+  const { totalCount, subtotal, primaryCurrencyCode, primaryCurrencySymbol } =
+    useMemo(() => {
+      const count = items.reduce((sum, item) => sum + item.quantity, 0);
+      const sum = items.reduce(
+        (acc, item) => acc + item.unitPrice * item.quantity,
+        0
+      );
+      return {
+        totalCount: count,
+        subtotal: sum,
+        primaryCurrencyCode: items[0]?.currencyCode ?? 'INR',
+        primaryCurrencySymbol: items[0]?.currencySymbol ?? '₹',
+      };
+    }, [items]);
+
+  const syncRemoteCart = useCallback(async () => {
+    setRemoteCart((prev) => ({ ...prev, isSyncing: true, error: null }));
+    try {
+      const data = await fetchAstroVedRemoteCart(primaryCurrencyCode);
+      setRemoteCart({
+        remoteTotalText: data.remoteTotalText || '',
+        remoteSyncedCount: data.syncedProductsCount ?? 0,
+        remoteCartUrl: data.remoteCartUrl || ASTROVED_SHOPPING_CART_URL,
+        upstreamReachable: Boolean(data.upstreamReachable),
+        isSyncing: false,
+        lastSyncedAt: data.syncedAt ?? new Date().toISOString(),
+        error: data.error ?? null,
+      });
+    } catch {
+      setRemoteCart((prev) => ({
+        ...prev,
+        isSyncing: false,
+        upstreamReachable: false,
+        error: 'Could not sync with AstroVed cart right now.',
+      }));
+    }
+  }, [primaryCurrencyCode]);
+
+  useEffect(() => {
+    if (isOpen) {
+      void syncRemoteCart();
+    }
+  }, [isOpen, syncRemoteCart]);
 
   const addItem = (
     item: Omit<CartItem, 'cartKey' | 'quantity'>,
@@ -62,6 +138,34 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     toast.success(`Added to cart: ${item.productName}`);
     setIsOpen(true);
+
+    setRemoteCart((prev) => ({ ...prev, isSyncing: true, error: null }));
+    void addToAstroVedRemoteCart({
+      productId: item.productId,
+      productName: item.productName,
+      currency: item.currencyCode,
+    })
+      .then((res) => {
+        setRemoteCart({
+          remoteTotalText: res.remoteTotalText || '',
+          remoteSyncedCount: res.syncedProductsCount ?? 0,
+          remoteCartUrl: res.remoteCartUrl || ASTROVED_SHOPPING_CART_URL,
+          upstreamReachable: Boolean(res.ok),
+          isSyncing: false,
+          lastSyncedAt: res.syncedAt ?? new Date().toISOString(),
+          error: null,
+        });
+        if (res.added) {
+          toast.success(`Synced with AstroVed cart (#${item.productId})`);
+        }
+      })
+      .catch(() => {
+        setRemoteCart((prev) => ({
+          ...prev,
+          isSyncing: false,
+          error: 'Saved locally — use "Add on AstroVed" link to sync directly.',
+        }));
+      });
   };
 
   const updateQuantity = (cartKey: string, quantity: number) => {
@@ -83,22 +187,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const clearCart = () => {
     setItems([]);
     clearStoredCart();
+    setRemoteCart((prev) => ({
+      ...prev,
+      remoteSyncedCount: 0,
+      remoteTotalText: '',
+    }));
+    void clearAstroVedRemoteCartSession().catch(() => {});
   };
-
-  const { totalCount, subtotal, primaryCurrencyCode, primaryCurrencySymbol } =
-    useMemo(() => {
-      const count = items.reduce((sum, item) => sum + item.quantity, 0);
-      const sum = items.reduce(
-        (acc, item) => acc + item.unitPrice * item.quantity,
-        0
-      );
-      return {
-        totalCount: count,
-        subtotal: sum,
-        primaryCurrencyCode: items[0]?.currencyCode ?? 'INR',
-        primaryCurrencySymbol: items[0]?.currencySymbol ?? '₹',
-      };
-    }, [items]);
 
   return (
     <CartContext.Provider
@@ -111,6 +206,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         removeItem,
         clearCart,
+        syncRemoteCart,
+        remoteCart,
         totalCount,
         subtotal,
         primaryCurrencyCode,

@@ -40,12 +40,12 @@ export function ProductCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.28 }}
-      className="group flex flex-col rounded-2xl border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFFBF2] dark:bg-[#36285C] overflow-hidden temple-card-shadow transition-transform duration-200 hover:-translate-y-1"
+      className="group flex flex-col rounded-2xl border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFFBF2] dark:bg-[#135B6B] overflow-hidden temple-card-shadow transition-transform duration-200 hover:-translate-y-1"
     >
       <button
         type="button"
         onClick={() => onSelect(product)}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5E4C3] dark:bg-[#463473] cursor-pointer text-left"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5E4C3] dark:bg-[#196B7D] cursor-pointer text-left"
       >
         <SacredImage
           src={product.imageUrl}
@@ -59,7 +59,7 @@ export function ProductCard({
         <p className="text-xs font-semibold text-[#7E0D1B] dark:text-[#F5D88A]">
           {getCategoryLabel(product.category)}
           <span className="mx-1.5 opacity-45">·</span>
-          <span className="text-[#6B5041] dark:text-[#E2D4F5] tabular-nums">
+          <span className="text-[#6B5041] dark:text-[#D4EEF3] tabular-nums">
             {packageCount} {packageCount === 1 ? 'option' : 'options'}
           </span>
         </p>
@@ -74,7 +74,7 @@ export function ProductCard({
           </button>
         </h3>
 
-        <p className="mt-2 text-xs leading-relaxed text-[#513B2F] dark:text-[#E2D4F5] flex-1">
+        <p className="mt-2 text-xs leading-relaxed text-[#513B2F] dark:text-[#D4EEF3] flex-1">
           {truncateText(
             product.shortDescription || product.departmentName,
             120
@@ -93,7 +93,7 @@ export function ProductCard({
                 size="md"
               />
             ) : (
-              <span className="text-sm text-[#6B5041] dark:text-[#E2D4F5]">
+              <span className="text-sm text-[#6B5041] dark:text-[#D4EEF3]">
                 View packages
               </span>
             )}

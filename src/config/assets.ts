@@ -1,48 +1,61 @@
 import { ASTROVED_TEMPLE_IMAGES } from './astrovedImages';
+import heroSanctumCorridorImg from '../assets/images/hero_sanctum_corridor_1798540665408.jpg';
+
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+export function withBase(assetPath: string): string {
+  if (/^https?:\/\//i.test(assetPath)) return assetPath;
+  const clean = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  return `${BASE}${clean}`;
+}
 
 export const GENERATED_ASSETS = {
-  heroTempleSunrise: '/src/assets/images/hero_temple_sunrise_1798459034054.jpg',
-  categoryAbhishekam: '/src/assets/images/category_abhishekam_1798459034359.jpg',
-  categoryHoma: '/src/assets/images/category_homa_1798459034708.jpg',
-  categoryPooja: '/src/assets/images/category_pooja_1798459036455.jpg',
-  categorySpecial: '/src/assets/images/category_special_1798459036463.jpg',
-  deityTempleSanctum: '/src/assets/images/deity_temple_sanctum_1798459036175.jpg',
+  heroTempleSunrise: withBase('/src/assets/images/hero_temple_sunrise_1798459034054.jpg'),
+  heroSanctumCorridor: heroSanctumCorridorImg,
+  categoryAbhishekam: withBase('/src/assets/images/category_abhishekam_1798459034359.jpg'),
+  categoryHoma: withBase('/src/assets/images/category_homa_1798459034708.jpg'),
+  categoryPooja: withBase('/src/assets/images/category_pooja_1798459036455.jpg'),
+  categorySpecial: withBase('/src/assets/images/category_special_1798459036463.jpg'),
+  deityTempleSanctum: withBase('/src/assets/images/deity_temple_sanctum_1798459036175.jpg'),
 } as const;
 
 export const PILLAR_ASSETS = {
-  leftGold: '/assets/pillars/pillar_left_gold.jpg',
-  rightGold: '/assets/pillars/pillar_right_gold.jpg',
-  leftTall: '/assets/pillars/pillar_left_tall.jpg',
-  rightTall: '/assets/pillars/pillar_right_tall.jpg',
-  bhairavaHeroArch: '/assets/pillars/bhairava_hero_arch.jpg',
-  aboutTempleGopuram: '/assets/pillars/about_temple_gopuram.jpg',
-  ritualProcedurePhoto: '/assets/pillars/ritual_procedure_photo.jpg',
-  sunsetTempleBanner: '/assets/pillars/sunset_temple_banner.jpg',
+  leftGold: withBase('/assets/pillars/pillar_left_gold.jpg'),
+  rightGold: withBase('/assets/pillars/pillar_right_gold.jpg'),
+  leftTall: withBase('/assets/pillars/pillar_left_tall.jpg'),
+  rightTall: withBase('/assets/pillars/pillar_right_tall.jpg'),
+  brassBell3d: withBase('/assets/pillars/brass_temple_bell_3d.png'),
+  bhairavaHeroArch: withBase('/assets/pillars/bhairava_hero_arch.jpg'),
+  aboutTempleGopuram: withBase('/assets/pillars/about_temple_gopuram.jpg'),
+  ritualProcedurePhoto: withBase('/assets/pillars/ritual_procedure_photo.jpg'),
+  sunsetTempleBanner: withBase('/assets/pillars/sunset_temple_banner.jpg'),
 } as const;
 
 export const TEMPLE_ART = {
-  heroGopuramDeity: '/assets/temple-art/hero_gopuram_deity.jpg',
-  ketuArchDeity: '/assets/temple-art/ketu_arch_deity.jpg',
-  ketuMeditation: '/assets/temple-art/ketu_meditation.jpg',
-  svcAbhishekam: '/assets/temple-art/svc_abhishekam.jpg',
-  svcHoma: '/assets/temple-art/svc_homa.jpg',
-  svcPooja: '/assets/temple-art/svc_pooja.jpg',
-  svcSpecial: '/assets/temple-art/svc_special.jpg',
-  venkateswara: '/assets/temple-art/deity_venkateswara.jpg',
-  lakshmi: '/assets/temple-art/deity_lakshmi.jpg',
-  ganapathi: '/assets/temple-art/deity_ganapathi.jpg',
-  shiva: '/assets/temple-art/deity_shiva.jpg',
-  muruga: '/assets/temple-art/deity_muruga.jpg',
-  navagraha: '/assets/temple-art/deity_navagraha.jpg',
-  durga: '/assets/temple-art/deity_durga.jpg',
-  shani: '/assets/temple-art/deity_shani.jpg',
-  ayyappa: '/assets/temple-art/deity_ayyappa.jpg',
-  bhairava: '/assets/temple-art/deity_bhairava.jpg',
-  archTirupati: '/assets/temple-art/arch_tirupati.jpg',
-  archLakshmi: '/assets/temple-art/arch_lakshmi.jpg',
-  archGanapathi: '/assets/temple-art/arch_ganapathi.jpg',
-  archShiva: '/assets/temple-art/arch_shiva.jpg',
-  archMuruga: '/assets/temple-art/arch_muruga.jpg',
+  heroCholaTempleHd: withBase('/assets/aistudio/image_a75226f3.png'),
+  heroCholaPalms: withBase('/assets/aistudio/image_2fba3f7c.png'),
+  heroGopuramDeity: withBase('/assets/temple-art/hero_gopuram_deity.jpg'),
+  ketuArchDeity: withBase('/assets/temple-art/ketu_arch_deity.jpg'),
+  ketuMeditation: withBase('/assets/temple-art/ketu_meditation.jpg'),
+  svcAbhishekam: withBase('/assets/temple-art/svc_abhishekam.jpg'),
+  svcHoma: withBase('/assets/temple-art/svc_homa.jpg'),
+  svcPooja: withBase('/assets/temple-art/svc_pooja.jpg'),
+  svcSpecial: withBase('/assets/temple-art/svc_special.jpg'),
+  venkateswara: withBase('/assets/temple-art/deity_venkateswara.jpg'),
+  lakshmi: withBase('/assets/temple-art/deity_lakshmi.jpg'),
+  ganapathi: withBase('/assets/temple-art/deity_ganapathi.jpg'),
+  shiva: withBase('/assets/temple-art/deity_shiva.jpg'),
+  muruga: withBase('/assets/temple-art/deity_muruga.jpg'),
+  navagraha: withBase('/assets/temple-art/deity_navagraha.jpg'),
+  durga: withBase('/assets/temple-art/deity_durga.jpg'),
+  shani: withBase('/assets/temple-art/deity_shani.jpg'),
+  ayyappa: withBase('/assets/temple-art/deity_ayyappa.jpg'),
+  bhairava: withBase('/assets/temple-art/deity_bhairava.jpg'),
+  archTirupati: withBase('/assets/temple-art/arch_tirupati.jpg'),
+  archLakshmi: withBase('/assets/temple-art/arch_lakshmi.jpg'),
+  archGanapathi: withBase('/assets/temple-art/arch_ganapathi.jpg'),
+  archShiva: withBase('/assets/temple-art/arch_shiva.jpg'),
+  archMuruga: withBase('/assets/temple-art/arch_muruga.jpg'),
 } as const;
 
 export type AssetKey = 'hero' | 'abhishekam' | 'homa' | 'pooja' | 'special' | 'sanctum';

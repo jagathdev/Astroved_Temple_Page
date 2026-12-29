@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, ShoppingBag, Sun, User } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import { Menu, ShoppingBag, User } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAccount } from '../../context/AccountContext';
 import { Container } from '../common/Container';
@@ -17,7 +16,6 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
-  const { theme, toggleTheme } = useTheme();
   const { totalCount, openCart } = useCart();
   const { openAccount } = useAccount();
   const location = useLocation();
@@ -80,21 +78,8 @@ export function Header() {
               ))}
             </nav>
 
-            {/* Theme, Account, Cart */}
+            {/* Account, Cart */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to royal twilight theme'}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E0BE78] dark:border-[#E5B95E]/40 bg-[#FFFDF7] dark:bg-[#493678] text-[#7E0D1B] dark:text-[#F5D88A] hover:scale-105 transition-transform cursor-pointer"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-[17px] w-[17px]" strokeWidth={2} />
-                ) : (
-                  <Moon className="h-[17px] w-[17px]" strokeWidth={2} />
-                )}
-              </button>
-
               <button
                 type="button"
                 onClick={openAccount}

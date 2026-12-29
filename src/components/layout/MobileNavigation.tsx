@@ -4,7 +4,6 @@ import { User, X } from 'lucide-react';
 import { CURRENCY_OPTIONS } from '../../config/productConfig';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useAccount } from '../../context/AccountContext';
-import { useTheme } from '../../context/ThemeContext';
 
 const MOBILE_LINKS = [
   { label: 'Home', to: '/' },
@@ -25,7 +24,6 @@ export function MobileNavigation({
 }) {
   const { currency, setCurrency } = useCurrency();
   const { openAccount } = useAccount();
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <AnimatePresence>
@@ -96,26 +94,17 @@ export function MobileNavigation({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="min-h-[42px] rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 px-3 text-xs font-medium text-[#4B2314] dark:text-[#FFF6E5]"
-                >
-                  {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    openAccount();
-                  }}
-                  className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7E0D1B] text-[#FFF8EA] dark:bg-[#F5D88A] dark:text-[#331F52] px-3 text-xs font-medium"
-                >
-                  <User className="h-3.5 w-3.5" />
-                  Account
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openAccount();
+                }}
+                className="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7E0D1B] text-[#FFF8EA] px-3 text-xs font-medium"
+              >
+                <User className="h-3.5 w-3.5" />
+                Account
+              </button>
             </div>
           </motion.aside>
         </div>

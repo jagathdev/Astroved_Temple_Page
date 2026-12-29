@@ -5,6 +5,8 @@ const SLUG_ALIASES: Record<string, string> = {
   'kethu-bhagavan-temple': 'ketu',
   'ketu-temple': 'ketu',
   'lakshmi-narayana': 'lakshmi-narayan',
+  'vyasa-draupathi': 'vyasa-draupadi',
+  'vyasa-draupathi-temple': 'vyasa-draupadi',
 };
 
 export function getAllTemples(): Temple[] {

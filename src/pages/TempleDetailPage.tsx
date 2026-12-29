@@ -179,9 +179,9 @@ export function TempleDetailPage() {
   return (
     <div className="parchment-bg">
       {/* Split Hero Banner matching Image 2 (image_f330e33f.png) */}
-      <section className="relative pt-[64px] sky-hero-light overflow-hidden border-b-2 border-[#D4A246]/80">
-        <HangingLamp className="pointer-events-none hidden sm:block absolute left-3 top-[60px] w-11 h-24 z-10" />
-        <HangingLamp className="pointer-events-none hidden sm:block absolute right-3 top-[60px] w-11 h-24 z-10" />
+      <section className="relative pt-14 sky-hero-light overflow-hidden border-b-2 border-[#D4A246]/80">
+        <HangingLamp className="pointer-events-none hidden sm:block absolute left-3 top-10 w-11 h-24 z-10" />
+        <HangingLamp className="pointer-events-none hidden sm:block absolute right-3 top-10 w-11 h-24 z-10" />
 
         <Container className="relative z-10 py-10 lg:py-12">
           <div className="mb-4">
@@ -202,7 +202,7 @@ export function TempleDetailPage() {
               className="lg:col-span-5 flex justify-center lg:justify-start"
             >
               <div className="w-full max-w-[330px] rounded-t-[165px] rounded-b-2xl border-[3px] border-[#D4A246] bg-gradient-to-b from-[#F5D88A] via-[#C8943A] to-[#8F5F18] p-2 shadow-xl">
-                <div className="aspect-[1/1.08] w-full overflow-hidden rounded-t-[152px] rounded-b-xl border border-[#FFF4D6]/80 bg-[#4A2F1D] dark:bg-[#493678]">
+                <div className="aspect-[1/1.08] w-full overflow-hidden rounded-t-[152px] rounded-b-xl border border-[#FFF4D6]/80 bg-[#4A2F1D] dark:bg-[#1E7386]">
                   <SacredImage
                     src={getAstroVedTempleImage(temple.slug)}
                     fallbackSrc={getTempleArtwork(temple.slug, temple.imageKey)}
@@ -235,7 +235,7 @@ export function TempleDetailPage() {
                 {temple.deity}
               </p>
 
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3B241A] dark:text-[#EFE4FF] max-w-xl">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3B241A] dark:text-[#E6F6F9] max-w-xl">
                 {temple.aboutDescription}
               </p>
 
@@ -254,7 +254,7 @@ export function TempleDetailPage() {
       {/* Anchored Sub-Nav Pill Strip matching Image 2 */}
       <div className="py-5 parchment-bg">
         <Container className="flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center rounded-full border-2 border-[#DEC07D] dark:border-[#E5B95E]/40 bg-[#FFF8EA] dark:bg-[#3B2B63] p-1 shadow-sm">
+          <div className="inline-flex flex-wrap items-center justify-center rounded-full border-2 border-[#DEC07D] dark:border-[#E5B95E]/40 bg-[#FFF8EA] dark:bg-[#135B6B] p-1 shadow-sm">
             {[
               { label: 'About', href: '#temple-about', icon: LotusEmblem },
               { label: 'Packages', href: '#ritual-packages', icon: Sparkles },
@@ -280,7 +280,7 @@ export function TempleDetailPage() {
       {/* Interactive Package Configurator (POOJA / ABHISHEKAM / HOMA) matching Images 4, 5, 6 */}
       <section id="ritual-packages" className="py-10 parchment-bg">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#D4A246] dark:border-[#E5B95E]/45 bg-[#FFF8EA] dark:bg-[#36285C] p-5 sm:p-8 shadow-lg">
+          <div className="rounded-[24px] border-2 border-[#D4A246] dark:border-[#E5B95E]/45 bg-[#FFF8EA] dark:bg-[#135B6B] p-5 sm:p-8 shadow-lg">
             {/* Centered Crimson Ribbon Title */}
             <div className="text-center mb-6">
               <div className="inline-flex items-center gap-3">
@@ -312,7 +312,7 @@ export function TempleDetailPage() {
                       className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer ${
                         active
                           ? 'crimson-cta-gradient text-white ring-2 ring-[#E5B95E]'
-                          : 'bg-[#F3DFB5] dark:bg-[#493678] text-[#5B2711] dark:text-[#FFF6E5] border border-[#D4A246]/70 hover:bg-[#EBD19B] dark:hover:bg-[#57408F]'
+                          : 'bg-[#F3DFB5] dark:bg-[#1E7386] text-[#5B2711] dark:text-[#FFF6E5] border border-[#D4A246]/70 hover:bg-[#EBD19B] dark:hover:bg-[#24869B]'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -333,7 +333,7 @@ export function TempleDetailPage() {
                   id="detail-currency"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value as typeof currency)}
-                  className="h-10 rounded-full border border-[#D4A246] bg-white dark:bg-[#493678] px-4 text-xs font-bold text-[#3B1E12] dark:text-[#FFF6E5] cursor-pointer"
+                  className="h-10 rounded-full border border-[#D4A246] bg-white dark:bg-[#1E7386] px-4 text-xs font-bold text-[#3B1E12] dark:text-[#FFF6E5] cursor-pointer"
                 >
                   {CURRENCY_OPTIONS.map((opt) => (
                     <option key={opt.code} value={opt.code}>
@@ -345,7 +345,7 @@ export function TempleDetailPage() {
             </div>
 
             {!temple.hasVerifiedDirectApi && (
-              <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-[#DFC07F] dark:border-[#E5B95E]/35 bg-[#FBF0D9] dark:bg-[#463473] p-3.5 text-xs text-[#4A3224] dark:text-[#F2E9FF]">
+              <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-[#DFC07F] dark:border-[#E5B95E]/35 bg-[#FBF0D9] dark:bg-[#196B7D] p-3.5 text-xs text-[#4A3224] dark:text-[#E2F5F8]">
                 <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#7E0D1B] dark:text-[#F5D88A]" />
                 <span>
                   Showing live AstroVed pricing &amp; variation packages for{' '}
@@ -357,12 +357,12 @@ export function TempleDetailPage() {
             {/* Dynamic Live API Variations Panel */}
             {isLoading ? (
               <div className="py-12 text-center animate-pulse space-y-4">
-                <div className="h-6 w-56 mx-auto rounded bg-[#EEDAB0] dark:bg-[#4D3B7D]" />
+                <div className="h-6 w-56 mx-auto rounded bg-[#EEDAB0] dark:bg-[#217C90]" />
                 <div className="flex flex-wrap justify-center gap-3">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
-                      className="h-11 w-28 rounded-lg bg-[#F3E2BC] dark:bg-[#4D3B7D]"
+                      className="h-11 w-28 rounded-lg bg-[#F3E2BC] dark:bg-[#217C90]"
                     />
                   ))}
                 </div>
@@ -391,7 +391,7 @@ export function TempleDetailPage() {
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                       {activeProduct.productName}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6B4A35] dark:text-[#E2D4F5]">
+                    <p className="mt-1 text-xs text-[#6B4A35] dark:text-[#D4EEF3]">
                       {activeProduct.departmentName} · Product #{activeProduct.productId}
                     </p>
                   </div>
@@ -425,19 +425,19 @@ export function TempleDetailPage() {
                             }}
                             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${
                               selected
-                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#331F52]'
-                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#463473] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
+                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
+                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
                             }`}
                           >
                             <span
                               className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 flex items-center justify-center ${
                                 selected
-                                  ? 'border-white dark:border-[#331F52]'
+                                  ? 'border-white dark:border-[#0B3A46]'
                                   : 'border-[#B8893A] dark:border-[#E5B95E]'
                               }`}
                             >
                               {selected && (
-                                <span className="h-1.5 w-1.5 rounded-full bg-white dark:bg-[#331F52]" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-white dark:bg-[#0B3A46]" />
                               )}
                             </span>
                             <span className="truncate">{v.name}</span>
@@ -464,8 +464,8 @@ export function TempleDetailPage() {
                             onClick={() => setSelectedSubIdx(idx)}
                             className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold tabular-nums transition-all cursor-pointer ${
                               selected
-                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#331F52]'
-                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#463473] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B]'
+                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
+                                : 'border-[#DFC07F] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B]'
                             }`}
                           >
                             {sv.name}
@@ -490,7 +490,7 @@ export function TempleDetailPage() {
                       value={sankalpaNote}
                       onChange={(e) => setSankalpaNote(e.target.value)}
                       placeholder="e.g., Arjun Kumar · Ashwini"
-                      className="w-full h-11 rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 bg-white dark:bg-[#463473] px-3.5 text-sm text-[#2B1A13] dark:text-[#FFF6E5] placeholder:text-[#8E7768] dark:placeholder:text-[#C8B9E0]"
+                      className="w-full h-11 rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 bg-white dark:bg-[#196B7D] px-3.5 text-sm text-[#2B1A13] dark:text-[#FFF6E5] placeholder:text-[#8E7768] dark:placeholder:text-[#B5DDE5]"
                     />
                   </div>
 
@@ -518,7 +518,7 @@ export function TempleDetailPage() {
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                 About {temple.name}
               </h2>
-              <p className="text-[15px] leading-[1.75] text-[#352017] dark:text-[#EFE4FF]">
+              <p className="text-[15px] leading-[1.75] text-[#352017] dark:text-[#E6F6F9]">
                 {temple.aboutDescription}
               </p>
               <div className="pt-2 flex flex-wrap gap-6 text-xs font-bold text-[#6E3B1D] dark:text-[#F5D88A]">
@@ -544,7 +544,7 @@ export function TempleDetailPage() {
       {/* Dynamic Ritual Procedure & Detailed Explanation matching Images 5 & 6 */}
       <section id="ritual-procedure" className="py-10 parchment-bg">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#36285C] p-6 sm:p-8 shadow-md space-y-6">
+          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] p-6 sm:p-8 shadow-md space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -569,7 +569,7 @@ export function TempleDetailPage() {
                     <h3 className="text-base font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                       {item.name}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#3D261A] dark:text-[#EFE4FF]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
                       {item.description}
                     </p>
                   </div>
@@ -583,7 +583,7 @@ export function TempleDetailPage() {
                   <h3 className="text-lg font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                     {homaInfo.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#3D261A] dark:text-[#EFE4FF]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
                     {homaInfo.intro}
                   </p>
                 </div>
@@ -596,12 +596,12 @@ export function TempleDetailPage() {
                     {homaInfo.frequencies.map((freq) => (
                       <div
                         key={freq.label}
-                        className="rounded-xl border border-[#E5C98E] dark:border-[#E5B95E]/25 bg-white dark:bg-[#463473] p-4"
+                        className="rounded-xl border border-[#E5C98E] dark:border-[#E5B95E]/25 bg-white dark:bg-[#196B7D] p-4"
                       >
                         <p className="text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                           {freq.label}
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#EFE4FF]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#E6F6F9]">
                           {freq.detail}
                         </p>
                       </div>
@@ -614,7 +614,7 @@ export function TempleDetailPage() {
                     <h4 className="text-base font-bold text-[#162B5F] dark:text-[#F5D88A]">
                       Benefits of {shortDeity} Homa
                     </h4>
-                    <ul className="space-y-1.5 text-sm text-[#3D261A] dark:text-[#EFE4FF] list-disc pl-5">
+                    <ul className="space-y-1.5 text-sm text-[#3D261A] dark:text-[#E6F6F9] list-disc pl-5">
                       {homaInfo.benefits.map((b) => (
                         <li key={b}>{b}</li>
                       ))}
@@ -622,7 +622,7 @@ export function TempleDetailPage() {
                     <p className="pt-3 text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                       Mantra: <span className="font-display italic text-lg">{homaInfo.mantra}</span>
                     </p>
-                    <p className="pt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#DFD0F5]">
+                    <p className="pt-1 text-xs leading-relaxed text-[#4B3224] dark:text-[#CAE9EF]">
                       <strong>What you receive:</strong> {homaInfo.receiveNote}
                     </p>
                   </div>
@@ -645,7 +645,7 @@ export function TempleDetailPage() {
                   <h3 className="text-lg font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                     {poojaInfo.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#3D261A] dark:text-[#EFE4FF]">
+                  <p className="text-sm leading-relaxed text-[#3D261A] dark:text-[#E6F6F9]">
                     {poojaInfo.intro}
                   </p>
                   <div className="space-y-3 pt-1">
@@ -658,7 +658,7 @@ export function TempleDetailPage() {
                           <p className="text-sm font-bold text-[#162B5F] dark:text-[#F5D88A]">
                             {step.title}
                           </p>
-                          <p className="text-xs leading-relaxed text-[#4B3224] dark:text-[#EFE4FF]">
+                          <p className="text-xs leading-relaxed text-[#4B3224] dark:text-[#E6F6F9]">
                             {step.detail}
                           </p>
                         </div>
@@ -685,7 +685,7 @@ export function TempleDetailPage() {
       {/* Benefits of Worship Medallion Panel matching Image 2 */}
       <section id="temple-benefits" className="py-10 parchment-bg">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#36285C] p-6 sm:p-8 shadow-md">
+          <div className="rounded-[24px] border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] p-6 sm:p-8 shadow-md">
             <div className="text-center mb-7">
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
@@ -699,13 +699,13 @@ export function TempleDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E6CB90] dark:divide-[#E5B95E]/25">
               {temple.benefits.map((b) => (
                 <div key={b.title} className="px-5 py-4 text-center flex flex-col items-center">
-                  <div className="h-14 w-14 rounded-full bg-[#F5D692]/80 dark:bg-[#4F3B82] border border-[#D4A246] flex items-center justify-center text-[#7E0D1B] dark:text-[#F5D88A] mb-3">
+                  <div className="h-14 w-14 rounded-full bg-[#F5D692]/80 dark:bg-[#217C90] border border-[#D4A246] flex items-center justify-center text-[#7E0D1B] dark:text-[#F5D88A] mb-3">
                     <LotusEmblem className="h-6 w-8" />
                   </div>
                   <h3 className="text-sm font-bold text-[#7E0D1B] dark:text-[#F5D88A]">
                     {b.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4C3428] dark:text-[#EFE4FF]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#4C3428] dark:text-[#E6F6F9]">
                     {b.description}
                   </p>
                 </div>
@@ -723,7 +723,7 @@ export function TempleDetailPage() {
               Frequently Asked Questions
             </span>
           </div>
-          <div className="divide-y divide-[#E5C98E] dark:divide-[#E5B95E]/25 rounded-2xl border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#36285C] overflow-hidden">
+          <div className="divide-y divide-[#E5C98E] dark:divide-[#E5B95E]/25 rounded-2xl border-2 border-[#DEC07D] dark:border-[#E5B95E]/35 bg-[#FFF8EA] dark:bg-[#135B6B] overflow-hidden">
             {temple.faqs.map((faq, idx) => {
               const open = openFaq === idx;
               return (
@@ -750,7 +750,7 @@ export function TempleDetailPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-4 text-xs sm:text-sm leading-relaxed text-[#4C3428] dark:text-[#EFE4FF]">
+                        <p className="px-5 pb-4 text-xs sm:text-sm leading-relaxed text-[#4C3428] dark:text-[#E6F6F9]">
                           {faq.answer}
                         </p>
                       </motion.div>

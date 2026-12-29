@@ -11,6 +11,9 @@ import { GENERATED_ASSETS } from './assets';
  * - 65453 → Lakshmi Narayana Abhishekam (8 offering types × 10 durations)
  * - 65449 → Lakshmi Narayana Pooja (10 duration options)
  * - 72    → Lakshmi Narayana Fire Lab / Homa (5 frequency options with discounted selling prices)
+ * - 64679 → Vyasa Draupathi Pooja (duration options)
+ * - 64680 → Vyasa Draupathi Abhishekam (nested offering types × durations)
+ * - 65323 → Vyasa Draupathi Fire Lab / Homa (frequency options with discounted selling prices)
  */
 export const VERIFIED_PRODUCT_IDS = {
   ketu: {
@@ -25,13 +28,19 @@ export const VERIFIED_PRODUCT_IDS = {
     homa: [72],
     special: [65453, 72],
   },
+  vyasaDraupadi: {
+    pooja: [64679],
+    abhishekam: [64680],
+    homa: [65323],
+    special: [64680, 65323],
+  },
 } as const;
 
 export const GLOBAL_RITUAL_PRODUCT_IDS: Record<RitualCategory, number[]> = {
-  abhishekam: [66175, 65453],
-  homa: [59, 72],
-  pooja: [99, 65449],
-  special: [59, 72, 66175, 65453, 99, 65449],
+  abhishekam: [66175, 65453, 64680],
+  homa: [59, 72, 65323],
+  pooja: [99, 65449, 64679],
+  special: [59, 72, 65323, 66175, 65453, 64680, 99, 65449, 64679],
 };
 
 export const RITUAL_CATEGORY_META: Array<{

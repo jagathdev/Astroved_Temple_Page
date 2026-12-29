@@ -50,7 +50,7 @@ export function RitualCategoryPage() {
   } = useProductsByIds(productIds, currency, resolvedCategory, true);
 
   return (
-    <div className="pt-[64px] parchment-bg">
+    <div className="pt-14 parchment-bg">
       <section className="sky-hero-light border-b border-[#E0BE78]/60 dark:border-[#E5B95E]/20">
         <Container className="py-12 lg:py-14 text-center flex flex-col items-center">
           <Breadcrumb
@@ -66,7 +66,7 @@ export function RitualCategoryPage() {
           <h1 className="mt-1 font-display text-4xl sm:text-5xl font-bold text-[#7E0D1B] dark:text-[#FFF6E5]">
             {meta.title} Services
           </h1>
-          <p className="mt-2.5 text-sm sm:text-base font-medium text-[#3C281E] dark:text-[#E2D4F5] max-w-xl">
+          <p className="mt-2.5 text-sm sm:text-base font-medium text-[#3C281E] dark:text-[#D4EEF3] max-w-xl">
             {meta.description}
           </p>
         </Container>
@@ -85,7 +85,7 @@ export function RitualCategoryPage() {
                     className={`min-h-[40px] inline-flex items-center rounded-full px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
                       active
                         ? 'crimson-cta-gradient text-white'
-                        : 'bg-[#FFF8EA] dark:bg-[#41316B] text-[#5B1A1F] dark:text-[#FFF6E5] border border-[#DEC07D] dark:border-[#E5B95E]/30 hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
+                        : 'bg-[#FFF8EA] dark:bg-[#196B7D] text-[#5B1A1F] dark:text-[#FFF6E5] border border-[#DEC07D] dark:border-[#E5B95E]/30 hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
                     }`}
                   >
                     {item.title}
@@ -105,7 +105,7 @@ export function RitualCategoryPage() {
                 id="ritual-currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as typeof currency)}
-                className="h-10 rounded-full border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#463473] px-4 text-xs font-semibold text-[#261B16] dark:text-[#FFF6E5] cursor-pointer"
+                className="h-10 rounded-full border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] px-4 text-xs font-semibold text-[#261B16] dark:text-[#FFF6E5] cursor-pointer"
               >
                 {CURRENCY_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -137,12 +137,18 @@ export function RitualCategoryPage() {
         templeSlug={
           selectedProduct?.productName.toLowerCase().includes('lakshmi')
             ? 'lakshmi-narayan'
-            : 'ketu'
+            : selectedProduct?.productName.toLowerCase().includes('vyasa') ||
+                selectedProduct?.productName.toLowerCase().includes('draup')
+              ? 'vyasa-draupadi'
+              : 'ketu'
         }
         templeName={
           selectedProduct?.productName.toLowerCase().includes('lakshmi')
             ? 'Lakshmi Narayana Temple'
-            : 'Ketu Bhagavan Temple'
+            : selectedProduct?.productName.toLowerCase().includes('vyasa') ||
+                selectedProduct?.productName.toLowerCase().includes('draup')
+              ? 'Vyasa Draupadi Temple'
+              : 'Ketu Bhagavan Temple'
         }
         onClose={() => setSelectedProduct(null)}
       />

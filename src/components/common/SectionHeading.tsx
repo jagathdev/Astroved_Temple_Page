@@ -42,8 +42,8 @@ export function SectionHeading({
         <p
           className={`mt-3 text-base leading-relaxed max-w-xl ${
             invert
-              ? 'text-[#E5D8F5]'
-              : 'text-[#543A2C] dark:text-[#E2D4F5]'
+              ? 'text-[#DCF2F6]'
+              : 'text-[#543A2C] dark:text-[#D4EEF3]'
           }`}
         >
           {subtitle}

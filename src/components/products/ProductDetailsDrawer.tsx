@@ -106,7 +106,7 @@ export function ProductDetailsDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#2B1F4A]/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0D4A58]/70 backdrop-blur-sm"
           />
 
           <motion.aside
@@ -117,7 +117,7 @@ export function ProductDetailsDrawer({
             role="dialog"
             aria-modal="true"
             aria-label={product.productName}
-            className="relative flex w-full max-w-xl flex-col bg-[#FFF8EA] dark:bg-[#36285C] border-l border-[#DEC07D] dark:border-[#E5B95E]/35 shadow-2xl"
+            className="relative flex w-full max-w-xl flex-col bg-[#FFF8EA] dark:bg-[#135B6B] border-l border-[#DEC07D] dark:border-[#E5B95E]/35 shadow-2xl"
           >
             <div className="flex items-center justify-between px-6 h-[68px] border-b border-[#E5C98E] dark:border-[#E5B95E]/25">
               <p className="text-xs font-medium text-[#7E0D1B] dark:text-[#F5D88A]">
@@ -147,7 +147,7 @@ export function ProductDetailsDrawer({
                 <h2 className="font-display text-3xl font-semibold text-[#5E1119] dark:text-[#FFF6E5] leading-tight">
                   {product.productName}
                 </h2>
-                <p className="mt-1 text-xs text-[#6B4A35] dark:text-[#E2D4F5]">
+                <p className="mt-1 text-xs text-[#6B4A35] dark:text-[#D4EEF3]">
                   {product.departmentName}
                   {templeName ? ` · ${templeName}` : ''}
                 </p>
@@ -182,8 +182,8 @@ export function ProductDetailsDrawer({
                             }}
                             className={`flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
                               selected
-                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-[#FFF8EA] dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#331F52]'
-                                : 'border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#463473] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
+                                ? 'border-[#7E0D1B] bg-[#7E0D1B] text-[#FFF8EA] dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
+                                : 'border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
                             }`}
                           >
                             <span className="truncate">{v.name}</span>
@@ -209,8 +209,8 @@ export function ProductDetailsDrawer({
                               onClick={() => setSelectedSubIdx(idx)}
                               className={`min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium tabular-nums transition-colors cursor-pointer ${
                                 selected
-                                  ? 'border-[#7E0D1B] bg-[#7E0D1B] text-[#FFF8EA] dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#331F52]'
-                                  : 'border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#463473] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
+                                  ? 'border-[#7E0D1B] bg-[#7E0D1B] text-[#FFF8EA] dark:border-[#F5D88A] dark:bg-[#F5D88A] dark:text-[#0B3A46]'
+                                  : 'border-[#DEC07D] dark:border-[#E5B95E]/30 bg-white dark:bg-[#196B7D] text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A]'
                               }`}
                             >
                               {sv.name}
@@ -235,7 +235,7 @@ export function ProductDetailsDrawer({
                   value={sankalpaNote}
                   onChange={(e) => setSankalpaNote(e.target.value)}
                   placeholder="e.g., Meera Krishnan · Rohini"
-                  className="w-full h-11 rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 bg-white dark:bg-[#463473] px-3.5 text-sm text-[#3B1E12] dark:text-[#FFF6E5] placeholder:text-[#8E7768] dark:placeholder:text-[#C8B9E0]"
+                  className="w-full h-11 rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/35 bg-white dark:bg-[#196B7D] px-3.5 text-sm text-[#3B1E12] dark:text-[#FFF6E5] placeholder:text-[#8E7768] dark:placeholder:text-[#B5DDE5]"
                 />
               </div>
 
@@ -244,16 +244,16 @@ export function ProductDetailsDrawer({
                   <h3 className="font-display text-xl font-semibold text-[#5E1119] dark:text-[#FFF6E5]">
                     About This Ritual
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#513B2F] dark:text-[#E2D4F5] whitespace-pre-line">
+                  <p className="text-sm leading-relaxed text-[#513B2F] dark:text-[#D4EEF3] whitespace-pre-line">
                     {product.longDescription || product.shortDescription}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-[#E5C98E] dark:border-[#E5B95E]/25 p-5 bg-[#FFFDF7] dark:bg-[#41316B] flex items-center justify-between gap-4">
+            <div className="border-t border-[#E5C98E] dark:border-[#E5B95E]/25 p-5 bg-[#FFFDF7] dark:bg-[#196B7D] flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] text-[#6B4A35] dark:text-[#E2D4F5]">
+                <p className="text-[11px] text-[#6B4A35] dark:text-[#D4EEF3]">
                   Selected Package
                 </p>
                 <ProductPrice

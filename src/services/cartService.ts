@@ -1,6 +1,85 @@
+import { httpClient } from './httpClient';
 import type { CartItem } from '../types/cart';
 
 const CART_STORAGE_KEY = 'astroved_temple_cart_v1';
+export const ASTROVED_SHOPPING_CART_URL =
+  'https://www.astroved.com/shoppingcart.aspx';
+const ASTROVED_ADD_CART_BASE = 'https://www.astroved.com/Cart.aspx';
+
+export interface RemoteCartAddResponse {
+  ok: boolean;
+  added: boolean;
+  message: string;
+  productId: number;
+  productName: string;
+  remoteTotalText: string;
+  remoteCartUrl: string;
+  addToCartUrl: string;
+  syncedProductsCount: number;
+  syncedAt: string;
+}
+
+export interface RemoteCartFetchResponse {
+  ok: boolean;
+  upstreamReachable: boolean;
+  remoteTotalText: string;
+  remoteCartUrl: string;
+  syncedProducts: Array<{
+    productId: number;
+    productName: string;
+    addedAt: string;
+    confirmed: boolean;
+  }>;
+  syncedProductsCount: number;
+  syncedAt?: string;
+  error?: string;
+}
+
+export function buildAstroVedAddToCartUrl(
+  productId: number,
+  productName: string
+): string {
+  const safeId = Number.isInteger(productId) && productId > 0 ? String(productId) : '';
+  const params = new URLSearchParams();
+  params.set('id', safeId);
+  params.set('productName', productName.trim().slice(0, 120));
+  return `${ASTROVED_ADD_CART_BASE}?${params.toString()}`;
+}
+
+export function isSafeAstroVedUrl(url: string | undefined): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname.toLowerCase() === 'www.astroved.com'
+    );
+  } catch {
+    return false;
+  }
+}
+
+export async function addToAstroVedRemoteCart(payload: {
+  productId: number;
+  productName: string;
+  currency: string;
+}): Promise<RemoteCartAddResponse> {
+  const { data } = await httpClient.post<RemoteCartAddResponse>('/cart/add', payload);
+  return data;
+}
+
+export async function fetchAstroVedRemoteCart(
+  currency = 'INR'
+): Promise<RemoteCartFetchResponse> {
+  const { data } = await httpClient.get<RemoteCartFetchResponse>('/cart', {
+    params: { currency },
+  });
+  return data;
+}
+
+export async function clearAstroVedRemoteCartSession(): Promise<void> {
+  await httpClient.delete('/cart/session');
+}
 
 export function loadStoredCart(): CartItem[] {
   if (typeof window === 'undefined') return [];
@@ -42,7 +121,6 @@ export function clearStoredCart(): void {
 
 /**
  * Integration adapter prepared for existing AstroVed checkout redirect/API.
- * Does not invent private authentication or payment endpoints.
  */
 export function buildAstroVedCartSummary(items: CartItem[]) {
   return {
@@ -53,6 +131,7 @@ export function buildAstroVedCartSummary(items: CartItem[]) {
       quantity: item.quantity,
       currencyCode: item.currencyCode,
       sankalpaNote: item.sankalpaNote ?? '',
+      addToCartUrl: buildAstroVedAddToCartUrl(item.productId, item.productName),
     })),
     itemCount: items.reduce((sum, i) => sum + i.quantity, 0),
     subtotal: items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0),

@@ -259,6 +259,8 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
     aboutDescription: 'Honoring the compiler of the Vedas alongside Draupadi’s unwavering devotion brings resolute strength, eloquence, and clarity through demanding chapters of life.',
     imageKey: 'pooja',
     focus: 'righteous courage and wisdom',
+    featured: true,
+    liveProductIds: VERIFIED_PRODUCT_IDS.vyasaDraupadi,
   },
   {
     id: 241,

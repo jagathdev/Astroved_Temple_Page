@@ -29,7 +29,7 @@ export function SacredImage({
   if (!activeSrc || stage === 'emblem') {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#4E2659] via-[#5E1119] to-[#36285C] text-[#F5D88A] p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#135B6B] via-[#5E1119] to-[#135B6B] text-[#F5D88A] p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >

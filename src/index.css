@@ -2,37 +2,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Sunlit Temple Sanctuary (Light Mode) */
-  --color-parchment: #FCF3E0;
-  --color-parchment-card: #FFF8EA;
-  --color-gold-frame: #C8943A;
-  --color-gold-bright: #E5B95E;
-  --color-crimson: #7E0D1B;
-  --color-crimson-bright: #9E1628;
-  --color-navy-royal: #162B5F;
+  /* Theme 1: Sunlit Sandstone & Vermilion Gold */
+  --color-sandstone: #FFF9F0;
+  --color-sandstone-card: #FFFFFF;
+  --color-gold-frame: #C89234;
+  --color-gold-bright: #F4C863;
+  --color-vermilion: #8E1A26;
+  --color-vermilion-bright: #B02434;
 
-  /* Royal Twilight Sanctuary (Dark Mode — ZERO BLACK!) */
-  --color-twilight-canvas: #2B1F4A;
-  --color-twilight-surface: #36285C;
-  --color-twilight-card: #41316B;
-  --color-twilight-wine: #56233B;
+  /* Theme 2: Kanchipuram Peacock Teal & Marigold Gold (fresh, youthful, zero black/purple!) */
+  --color-peacock-canvas: #0D4A58;
+  --color-peacock-surface: #135B6B;
+  --color-peacock-card: #196B7D;
+  --color-peacock-elevated: #217C90;
+  --color-marigold: #F6CB6B;
+  --color-lotus-coral: #F27D63;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FCF3E0;
-    color: #2B1A13;
+    background-color: #FFF9F0;
+    color: #2B1B14;
+    overflow-x: hidden;
   }
 
-  /* Warm Royal Violet-Plum Twilight — NO black anywhere! */
+  /* Vibrant Peacock Teal & Marigold Gold alternate theme */
   html.dark {
-    background-color: #2B1F4A;
-    color: #FFF6E5;
+    background-color: #0D4A58;
+    color: #FFF9EE;
   }
 
   body {
@@ -46,83 +48,218 @@
   }
 
   :focus-visible {
-    outline: 2px solid #E0B45A;
+    outline: 2px solid #F4C863;
     outline-offset: 2px;
   }
 }
 
-/* Luminous sunrise sky backdrop (Light Mode) */
+/* Luminous warm sky hero backdrop (Sunlit Sandstone) */
 .sky-hero-light {
   background:
-    radial-gradient(circle at 72% 40%, rgba(255, 224, 152, 0.72) 0%, rgba(255, 224, 152, 0) 50%),
-    radial-gradient(circle at 28% 22%, rgba(255, 246, 228, 0.9) 0%, rgba(255, 246, 228, 0) 52%),
-    linear-gradient(180deg, #98AEED 0%, #C8BFE8 34%, #F2D8C8 68%, #FCF1D8 100%);
+    radial-gradient(circle at 72% 38%, rgba(255, 224, 152, 0.65) 0%, rgba(255, 224, 152, 0) 52%),
+    radial-gradient(circle at 22% 22%, rgba(255, 249, 236, 0.92) 0%, rgba(255, 249, 236, 0) 55%),
+    linear-gradient(180deg, #D4E6F8 0%, #EBF0F7 38%, #FCEBD5 76%, #FFF9F0 100%);
 }
 
-/* Warm Royal Indigo-Amethyst Dusk Sky (Dark Mode — zero black!) */
+/* Vibrant coastal peacock horizon (Peacock Silk theme) */
 .dark .sky-hero-light {
   background:
-    radial-gradient(circle at 74% 38%, rgba(235, 178, 86, 0.34) 0%, rgba(235, 178, 86, 0) 50%),
-    radial-gradient(circle at 24% 25%, rgba(154, 92, 206, 0.32) 0%, rgba(154, 92, 206, 0) 54%),
-    linear-gradient(180deg, #3A296B 0%, #4E2E68 52%, #2F2252 100%);
+    radial-gradient(circle at 75% 32%, rgba(246, 203, 107, 0.25) 0%, rgba(246, 203, 107, 0) 50%),
+    radial-gradient(circle at 22% 22%, rgba(72, 189, 198, 0.28) 0%, rgba(72, 189, 198, 0) 52%),
+    linear-gradient(180deg, #0E5869 0%, #146A7C 54%, #0D4A58 100%);
 }
 
-/* Warm Parchment Sanctuary (Light Mode) & Royal Violet-Plum (Dark Mode) */
+/* Sunlit Sandstone & Peacock Teal canvas surfaces */
 .parchment-bg {
-  background-color: #FCF3E0;
+  background-color: #FFF9F0;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(224, 180, 90, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(200, 148, 58, 0.12) 0%, transparent 45%);
+    radial-gradient(circle at 12% 14%, rgba(244, 200, 99, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(200, 146, 52, 0.1) 0%, transparent 45%);
 }
 
 .dark .parchment-bg {
-  background-color: #2B1F4A;
+  background-color: #0D4A58;
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(229, 185, 94, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(138, 72, 168, 0.18) 0%, transparent 45%);
+    radial-gradient(circle at 14% 12%, rgba(246, 203, 107, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 86% 78%, rgba(56, 178, 172, 0.2) 0%, transparent 46%);
 }
 
-/* Royal Maroon-Gold Ribbon Plaque */
+/* Royal Vermilion & Marigold CTAs */
 .crimson-ribbon {
-  background: linear-gradient(180deg, #9F1627 0%, #740B18 100%);
-  box-shadow: 0 8px 20px -8px rgba(126, 13, 27, 0.55);
+  background: linear-gradient(180deg, #A92130 0%, #7E1420 100%);
+  box-shadow: 0 8px 22px -8px rgba(142, 26, 38, 0.5);
+}
+
+.dark .crimson-ribbon {
+  background: linear-gradient(180deg, #F6CB6B 0%, #D99B30 100%);
+  color: #0B3A46;
+  box-shadow: 0 8px 22px -8px rgba(13, 74, 88, 0.5);
 }
 
 .crimson-cta-gradient {
-  background: linear-gradient(180deg, #9D1627 0%, #740B18 100%);
-  box-shadow: 0 8px 20px -6px rgba(126, 13, 27, 0.5);
+  background: linear-gradient(135deg, #A81F2F 0%, #7E1420 100%);
+  box-shadow: 0 8px 22px -6px rgba(142, 26, 38, 0.45);
 }
 
 .crimson-cta-gradient:hover {
-  background: linear-gradient(180deg, #B31B2E 0%, #890F1E 100%);
+  background: linear-gradient(135deg, #C0283A 0%, #921826 100%);
 }
 
 .gold-cta-gradient {
-  background: linear-gradient(180deg, #F6D585 0%, #D29E3E 100%);
-  box-shadow: 0 8px 20px -6px rgba(196, 142, 42, 0.55);
+  background: linear-gradient(135deg, #FFE08A 0%, #E2A93E 100%);
+  box-shadow: 0 10px 26px -8px rgba(208, 152, 40, 0.58);
 }
 
 .gold-cta-gradient:hover {
-  background: linear-gradient(180deg, #FAE1A0 0%, #DEAA4B 100%);
-}
-
-/* Royal Plum Footer (Light & Dark — warm velvet purple, NO black) */
-.royal-footer-bg {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(132, 86, 198, 0.35) 0%, transparent 60%),
-    linear-gradient(180deg, #3B276B 0%, #2C1E52 100%);
+  background: linear-gradient(135deg, #FFEAAD 0%, #EDB750 100%);
 }
 
 .temple-card-shadow {
   box-shadow:
-    0 10px 24px -12px rgba(112, 64, 20, 0.24),
-    0 0 0 1px rgba(200, 148, 58, 0.38);
+    0 12px 28px -14px rgba(120, 74, 22, 0.28),
+    0 0 0 1px rgba(200, 146, 52, 0.34);
 }
 
 .dark .temple-card-shadow {
   box-shadow:
-    0 12px 26px -12px rgba(34, 22, 64, 0.65),
-    0 0 0 1px rgba(229, 185, 94, 0.38);
+    0 14px 30px -14px rgba(7, 46, 56, 0.58),
+    0 0 0 1px rgba(246, 203, 107, 0.4);
+}
+
+/* Continuous realistic 3D swinging brass temple bell (pivoting from chain ceiling) */
+@keyframes bellSwingLeft {
+  0% {
+    transform: perspective(760px) rotateZ(-11deg) rotateY(-14deg);
+  }
+  25% {
+    transform: perspective(760px) rotateZ(0deg) rotateY(4deg);
+  }
+  50% {
+    transform: perspective(760px) rotateZ(11deg) rotateY(14deg);
+  }
+  75% {
+    transform: perspective(760px) rotateZ(0deg) rotateY(-4deg);
+  }
+  100% {
+    transform: perspective(760px) rotateZ(-11deg) rotateY(-14deg);
+  }
+}
+
+@keyframes bellSwingRight {
+  0% {
+    transform: perspective(760px) rotateZ(11deg) rotateY(14deg);
+  }
+  25% {
+    transform: perspective(760px) rotateZ(0deg) rotateY(-4deg);
+  }
+  50% {
+    transform: perspective(760px) rotateZ(-11deg) rotateY(-14deg);
+  }
+  75% {
+    transform: perspective(760px) rotateZ(0deg) rotateY(4deg);
+  }
+  100% {
+    transform: perspective(760px) rotateZ(11deg) rotateY(14deg);
+  }
+}
+
+.bell-swing-left {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: bellSwingLeft 3.6s ease-in-out infinite;
+}
+
+.bell-swing-right {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: bellSwingRight 3.6s ease-in-out infinite;
+}
+
+/* Visual silent sound-wave ripple emanating from bell rim */
+@keyframes soundWaveRipple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.72);
+    opacity: 0;
+  }
+}
+
+.bell-wave-1 {
+  transform-origin: center;
+  animation: soundWaveRipple 1.8s ease-out infinite;
+}
+
+.bell-wave-2 {
+  transform-origin: center;
+  animation: soundWaveRipple 1.8s ease-out 0.75s infinite;
+}
+
+/* Falling flower petals on shrine card hover */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 14px), 235px, 0) rotate(260deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.group:hover .petal-drop,
+.group:focus-within .petal-drop {
+  animation-name: petalFall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+/* Smooth infinite marquee for "Why Choose AstroVed" */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle shrine arch golden shimmer on hover */
+@keyframes archShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.group:hover .shrine-shimmer {
+  animation: archShimmer 0.9s ease-out 1;
 }
 
 .tabular-nums {
@@ -152,10 +289,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 148, 58, 0.45);
+  background: rgba(200, 146, 52, 0.5);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 148, 58, 0.72);
+  background: rgba(200, 146, 52, 0.78);
 }

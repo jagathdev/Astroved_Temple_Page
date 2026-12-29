@@ -29,12 +29,12 @@ export function TempleProductGrid({
 
   if (isError) {
     return (
-      <div className="rounded-xl border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-[#FFF8EA] dark:bg-[#36285C] py-14 px-6 text-center">
+      <div className="rounded-xl border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-[#FFF8EA] dark:bg-[#135B6B] py-14 px-6 text-center">
         <AlertCircle className="h-7 w-7 mx-auto text-[#7E0D1B] dark:text-[#F5D88A] mb-3" />
         <p className="font-display text-2xl font-semibold text-[#5E1119] dark:text-[#FFF6E5]">
           Unable to load live ritual packages
         </p>
-        <p className="mt-2 text-sm text-[#5B3E2F] dark:text-[#E2D4F5] max-w-md mx-auto">
+        <p className="mt-2 text-sm text-[#5B3E2F] dark:text-[#D4EEF3] max-w-md mx-auto">
           {errorMessage || 'The AstroVed product service did not respond in time. Please retry.'}
         </p>
         <Button variant="primary" size="sm" className="mt-6" onClick={onRetry}>
@@ -47,11 +47,11 @@ export function TempleProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="rounded-xl border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-[#FFF8EA] dark:bg-[#36285C] py-14 px-6 text-center">
+      <div className="rounded-xl border border-[#DEC07D] dark:border-[#E5B95E]/30 bg-[#FFF8EA] dark:bg-[#135B6B] py-14 px-6 text-center">
         <p className="font-display text-2xl font-semibold text-[#5E1119] dark:text-[#FFF6E5]">
           No rituals available for this tab yet
         </p>
-        <p className="mt-2 text-sm text-[#5B3E2F] dark:text-[#E2D4F5]">
+        <p className="mt-2 text-sm text-[#5B3E2F] dark:text-[#D4EEF3]">
           Try switching to All Services or exploring another ritual category.
         </p>
       </div>
