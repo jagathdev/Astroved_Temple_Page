@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Sunlit Temple Sanctuary (Light Mode) */
+  --color-parchment: #FCF3E0;
+  --color-parchment-card: #FFF8EA;
+  --color-gold-frame: #C8943A;
+  --color-gold-bright: #E5B95E;
+  --color-crimson: #7E0D1B;
+  --color-crimson-bright: #9E1628;
+  --color-navy-royal: #162B5F;
+
+  /* Royal Twilight Sanctuary (Dark Mode — ZERO BLACK!) */
+  --color-twilight-canvas: #2B1F4A;
+  --color-twilight-surface: #36285C;
+  --color-twilight-card: #41316B;
+  --color-twilight-wine: #56233B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FCF3E0;
+    color: #2B1A13;
+  }
+
+  /* Warm Royal Violet-Plum Twilight — NO black anywhere! */
+  html.dark {
+    background-color: #2B1F4A;
+    color: #FFF6E5;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E0B45A;
+    outline-offset: 2px;
+  }
+}
+
+/* Luminous sunrise sky backdrop (Light Mode) */
+.sky-hero-light {
+  background:
+    radial-gradient(circle at 72% 40%, rgba(255, 224, 152, 0.72) 0%, rgba(255, 224, 152, 0) 50%),
+    radial-gradient(circle at 28% 22%, rgba(255, 246, 228, 0.9) 0%, rgba(255, 246, 228, 0) 52%),
+    linear-gradient(180deg, #98AEED 0%, #C8BFE8 34%, #F2D8C8 68%, #FCF1D8 100%);
+}
+
+/* Warm Royal Indigo-Amethyst Dusk Sky (Dark Mode — zero black!) */
+.dark .sky-hero-light {
+  background:
+    radial-gradient(circle at 74% 38%, rgba(235, 178, 86, 0.34) 0%, rgba(235, 178, 86, 0) 50%),
+    radial-gradient(circle at 24% 25%, rgba(154, 92, 206, 0.32) 0%, rgba(154, 92, 206, 0) 54%),
+    linear-gradient(180deg, #3A296B 0%, #4E2E68 52%, #2F2252 100%);
+}
+
+/* Warm Parchment Sanctuary (Light Mode) & Royal Violet-Plum (Dark Mode) */
+.parchment-bg {
+  background-color: #FCF3E0;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(224, 180, 90, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(200, 148, 58, 0.12) 0%, transparent 45%);
+}
+
+.dark .parchment-bg {
+  background-color: #2B1F4A;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(229, 185, 94, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(138, 72, 168, 0.18) 0%, transparent 45%);
+}
+
+/* Royal Maroon-Gold Ribbon Plaque */
+.crimson-ribbon {
+  background: linear-gradient(180deg, #9F1627 0%, #740B18 100%);
+  box-shadow: 0 8px 20px -8px rgba(126, 13, 27, 0.55);
+}
+
+.crimson-cta-gradient {
+  background: linear-gradient(180deg, #9D1627 0%, #740B18 100%);
+  box-shadow: 0 8px 20px -6px rgba(126, 13, 27, 0.5);
+}
+
+.crimson-cta-gradient:hover {
+  background: linear-gradient(180deg, #B31B2E 0%, #890F1E 100%);
+}
+
+.gold-cta-gradient {
+  background: linear-gradient(180deg, #F6D585 0%, #D29E3E 100%);
+  box-shadow: 0 8px 20px -6px rgba(196, 142, 42, 0.55);
+}
+
+.gold-cta-gradient:hover {
+  background: linear-gradient(180deg, #FAE1A0 0%, #DEAA4B 100%);
+}
+
+/* Royal Plum Footer (Light & Dark — warm velvet purple, NO black) */
+.royal-footer-bg {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(132, 86, 198, 0.35) 0%, transparent 60%),
+    linear-gradient(180deg, #3B276B 0%, #2C1E52 100%);
+}
+
+.temple-card-shadow {
+  box-shadow:
+    0 10px 24px -12px rgba(112, 64, 20, 0.24),
+    0 0 0 1px rgba(200, 148, 58, 0.38);
+}
+
+.dark .temple-card-shadow {
+  box-shadow:
+    0 12px 26px -12px rgba(34, 22, 64, 0.65),
+    0 0 0 1px rgba(229, 185, 94, 0.38);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 148, 58, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 148, 58, 0.72);
+}

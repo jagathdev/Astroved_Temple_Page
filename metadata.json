@@ -1,0 +1,6 @@
+{
+  "name": "AstroVed Temple",
+  "description": "A modern luxury devotional marketplace to explore 49 sacred temples across India and book authentic Abhishekam, Homa, and Pooja rituals with live AstroVed pricing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
