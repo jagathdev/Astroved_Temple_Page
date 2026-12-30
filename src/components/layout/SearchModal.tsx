@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { filterTemples } from '../../services/templeService';
 import { RITUAL_CATEGORY_META } from '../../config/productConfig';
 
@@ -86,7 +86,7 @@ export function SearchModal({
                   {RITUAL_CATEGORY_META.map((cat) => (
                     <Link
                       key={cat.key}
-                      to={`/rituals/${cat.key}`}
+                      href={`/rituals/${cat.key}`}
                       onClick={onClose}
                       className="rounded-lg border border-[#DEC07D] dark:border-[#E5B95E]/30 px-3 py-2.5 text-sm font-medium text-[#4B2314] dark:text-[#FFF6E5] hover:border-[#7E0D1B] dark:hover:border-[#F5D88A] transition-colors"
                     >
@@ -102,7 +102,7 @@ export function SearchModal({
                     {query ? 'Matching Temples' : 'Popular Sanctums'}
                   </p>
                   <Link
-                    to="/temples"
+                    href="/temples"
                     onClick={onClose}
                     className="text-xs font-medium text-[#7E0D1B] dark:text-[#F5D88A] hover:underline"
                   >
@@ -119,7 +119,7 @@ export function SearchModal({
                     {matches.map((temple) => (
                       <Link
                         key={temple.slug}
-                        to={`/temple/${temple.slug}`}
+                        href={`/temple/${temple.slug}`}
                         onClick={onClose}
                         className="flex items-center justify-between gap-4 py-3 px-2 rounded-lg hover:bg-[#F3E2BC] dark:hover:bg-[#463473] transition-colors"
                       >

@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 export interface BreadcrumbItem {
   label: string;
@@ -29,7 +29,7 @@ export function Breadcrumb({
             )}
             {item.to && !isLast ? (
               <Link
-                to={item.to}
+                href={item.to}
                 className={`transition-colors hover:underline whitespace-nowrap ${
                   invert
                     ? 'text-[#E3DAE8] hover:text-[#DFBF7D]'

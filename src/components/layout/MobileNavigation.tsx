@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { User, X } from 'lucide-react';
 import { CURRENCY_OPTIONS } from '../../config/productConfig';
 import { useCurrency } from '../../context/CurrencyContext';
@@ -62,7 +62,7 @@ export function MobileNavigation({
               {MOBILE_LINKS.map((link) => (
                 <Link
                   key={link.to}
-                  to={link.to}
+                  href={link.to}
                   onClick={onClose}
                   className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#4B2314] dark:text-[#FFF6E5] hover:bg-[#F3E2BC] dark:hover:bg-[#463473]"
                 >
@@ -82,11 +82,10 @@ export function MobileNavigation({
                       key={opt.code}
                       type="button"
                       onClick={() => setCurrency(opt.code)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                        currency === opt.code
+                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${currency === opt.code
                           ? 'bg-[#7E0D1B] text-[#FFF8EA] dark:bg-[#F5D88A] dark:text-[#331F52]'
                           : 'bg-[#F3E2BC] text-[#4B2314] dark:bg-[#463473] dark:text-[#E2D4F5]'
-                      }`}
+                        }`}
                     >
                       {opt.code}
                     </button>

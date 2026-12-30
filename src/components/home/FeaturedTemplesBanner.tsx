@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { TEMPLE_ART } from '../../config/assets';
 import { Container } from '../common/Container';
 import { GoldFlourish } from '../common/TempleOrnaments';
@@ -108,7 +108,7 @@ export function FeaturedTemplesBanner() {
             {FEATURED_SHRINES.map((shrine) => (
               <Link
                 key={shrine.slug}
-                to={`/temple/${shrine.slug}`}
+                href={`/temple/${shrine.slug}`}
                 className="group snap-start shrink-0 w-[200px] sm:w-[216px] lg:w-[224px] flex flex-col items-center"
               >
                 {/* Golden arched doorway image */}

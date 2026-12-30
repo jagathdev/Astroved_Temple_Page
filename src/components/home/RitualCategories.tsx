@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { TEMPLE_ART } from '../../config/assets';
 import { Container } from '../common/Container';
 import { GoldFlourish } from '../common/TempleOrnaments';
@@ -64,7 +64,7 @@ export function RitualCategories() {
               transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
             >
               <Link
-                to={`/rituals/${service.key}`}
+                href={`/rituals/${service.key}`}
                 className="group block overflow-hidden rounded-2xl bg-[#FFF8EA] dark:bg-[#1D1231] border border-[#DEC07D] dark:border-[#E5B95E]/30 temple-card-shadow transition-transform duration-200 hover:-translate-y-1"
               >
                 <div className="aspect-[16/9] w-full overflow-hidden bg-[#F5E4C3]">

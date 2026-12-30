@@ -1,6 +1,8 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import type { HomeTempleItem } from '../../config/homeTemples';
 import { Container } from '../common/Container';
 import { SacredImage } from '../common/SacredImage';
@@ -101,7 +103,7 @@ export function SacredTemplesSection({
                 className="group relative min-w-0"
               >
                 <Link
-                  to={`/${temple.slug}`}
+                  href={`/${temple.slug}`}
                   className="flex h-full flex-col items-center transition-transform duration-300 ease-out group-hover:-translate-y-1.5"
                 >
                   {/* Miniature Golden Temple Gopuram Kalasam Crest */}

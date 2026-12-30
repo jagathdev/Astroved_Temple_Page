@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/%5Bslug%5D/page.tsx"],"sourcesContent":["'use client';\n\nimport { TempleDetailPage } from '../../views/TempleDetailPage';\n\nexport default function Page() {\n  return <TempleDetailPage />;\n}\n"],"names":["Page"],"mappings":"iBAEA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAgB,CAAA,CAAA,EAC1B"}},
+    {"offset": {"line": 0, "column": 124}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

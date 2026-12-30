@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { getAstroVedTempleImage, getTempleArtwork } from '../../config/assets';
 import { ALL_TEMPLES } from '../../config/templeConfig';
 import { Container } from '../common/Container';
@@ -103,7 +103,7 @@ export function TempleGrid({
                   className="group min-w-0"
                 >
                   <Link
-                    to={`/${temple.slug}`}
+                    href={`/${temple.slug}`}
                     className="flex h-full flex-col items-center transition-transform duration-300 group-hover:-translate-y-1"
                   >
                     <div className="w-[82%] -mb-0.5 sm:-mb-1 relative z-10">

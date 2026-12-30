@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';;
 import { CURRENCY_OPTIONS } from '../../config/productConfig';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useAccount } from '../../context/AccountContext';
@@ -14,7 +14,7 @@ export function Footer() {
       <Container className="py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#E5B95E]/30">
           <div className="md:col-span-5 space-y-3">
-            <Link to="/" className="inline-flex items-center gap-2.5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <LotusEmblem className="h-7 w-9" />
               <span className="font-display text-3xl font-bold text-[#F5D88A]">
                 AstroVed Temple
@@ -29,11 +29,10 @@ export function Footer() {
                   key={opt.code}
                   type="button"
                   onClick={() => setCurrency(opt.code)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    currency === opt.code
-                      ? 'gold-cta-gradient text-[#3B1E12]'
-                      : 'bg-white/12 text-[#FFF6E5] border border-[#E5B95E]/35 hover:bg-white/22'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${currency === opt.code
+                    ? 'gold-cta-gradient text-[#3B1E12]'
+                    : 'bg-white/12 text-[#FFF6E5] border border-[#E5B95E]/35 hover:bg-white/22'
+                    }`}
                 >
                   {opt.label}
                 </button>
@@ -46,9 +45,9 @@ export function Footer() {
               Rituals
             </h3>
             <ul className="space-y-2 text-sm text-[#EFE4FF]">
-              <li><Link to="/rituals/abhishekam" className="hover:text-[#F5D88A]">Abhishekam</Link></li>
-              <li><Link to="/rituals/homa" className="hover:text-[#F5D88A]">Homa</Link></li>
-              <li><Link to="/rituals/pooja" className="hover:text-[#F5D88A]">Pooja</Link></li>
+              <li><Link href="/rituals/abhishekam" className="hover:text-[#F5D88A]">Abhishekam</Link></li>
+              <li><Link href="/rituals/homa" className="hover:text-[#F5D88A]">Homa</Link></li>
+              <li><Link href="/rituals/pooja" className="hover:text-[#F5D88A]">Pooja</Link></li>
             </ul>
           </div>
 
@@ -57,10 +56,10 @@ export function Footer() {
               Popular Shrines
             </h3>
             <ul className="space-y-2 text-sm text-[#EFE4FF]">
-              <li><Link to="/temple/ketu" className="hover:text-[#F5D88A]">Ketu Bhagavan Temple</Link></li>
-              <li><Link to="/temple/budhan-bhagavan-temple" className="hover:text-[#F5D88A]">Budhan Bhagavan Temple</Link></li>
-              <li><Link to="/temple/lakshmi-narayan" className="hover:text-[#F5D88A]">Lakshmi Narayana Temple</Link></li>
-              <li><Link to="/temple/kaala-bhairava" className="hover:text-[#F5D88A]">Kala Bhairava Temple</Link></li>
+              <li><Link href="/temple/ketu" className="hover:text-[#F5D88A]">Ketu Bhagavan Temple</Link></li>
+              <li><Link href="/temple/budhan-bhagavan-temple" className="hover:text-[#F5D88A]">Budhan Bhagavan Temple</Link></li>
+              <li><Link href="/temple/lakshmi-narayan" className="hover:text-[#F5D88A]">Lakshmi Narayana Temple</Link></li>
+              <li><Link href="/temple/kaala-bhairava" className="hover:text-[#F5D88A]">Kala Bhairava Temple</Link></li>
             </ul>
           </div>
 
@@ -69,7 +68,7 @@ export function Footer() {
               Explore
             </h3>
             <ul className="space-y-2 text-sm text-[#EFE4FF]">
-              <li><Link to="/temples" className="hover:text-[#F5D88A]">All 49 Temples</Link></li>
+              <li><Link href="/temples" className="hover:text-[#F5D88A]">All Temples</Link></li>
               <li>
                 <button type="button" onClick={openAccount} className="hover:text-[#F5D88A] cursor-pointer">
                   My Account

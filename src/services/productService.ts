@@ -10,7 +10,7 @@ const DEFAULT_API_BASE_URL =
   'https://webservice.astroved.com/api/product/GetProductsByProductId';
 
 function getApiBaseUrl(): string {
-  const envUrl = import.meta.env.VITE_ASTROVED_API_BASE_URL?.trim();
+  const envUrl = process.env.NEXT_PUBLIC_ASTROVED_API_BASE_URL?.trim();
   return (envUrl || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
 }
 

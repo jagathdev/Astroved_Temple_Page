@@ -1,6 +1,6 @@
 import { ASTROVED_TEMPLE_IMAGES } from './astrovedImages';
 
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const BASE = '/temple';
 
 export function withBase(assetPath: string): string {
   if (/^https?:\/\//i.test(assetPath)) return assetPath;

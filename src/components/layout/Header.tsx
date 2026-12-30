@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, ShoppingBag, User } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAccount } from '../../context/AccountContext';
@@ -18,7 +21,7 @@ const NAV_LINKS = [
 export function Header() {
   const { totalCount, openCart } = useCart();
   const { openAccount } = useAccount();
-  const location = useLocation();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -31,7 +34,7 @@ export function Header() {
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   return (
     <>
@@ -46,7 +49,7 @@ export function Header() {
           <div className="flex h-[64px] items-center justify-between gap-6">
             {/* Lotus + AstroVed Temple brand */}
             <Link
-              to="/"
+              href="/"
               className="inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <LotusEmblem className="h-6 w-8 shrink-0" />
@@ -60,22 +63,25 @@ export function Header() {
               aria-label="Primary"
               className="hidden lg:flex items-center gap-6 text-[13px] font-semibold"
             >
-              {NAV_LINKS.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors ${
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.to === '/'
+                    ? pathname === '/'
+                    : pathname?.startsWith(link.to);
+                return (
+                  <Link
+                    key={link.to}
+                    href={link.to}
+                    className={`px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-[#F5E1B8] text-[#7E0D1B] dark:bg-[#523B82] dark:text-[#F5D88A]'
-                        : 'text-[#4B201E] hover:text-[#7E0D1B] dark:text-[#EFE4FF] dark:hover:text-[#F5D88A]'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
+                        ? 'bg-[#F5E1B8] text-[#7E0D1B]'
+                        : 'text-[#4B201E] hover:text-[#7E0D1B]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Account, Cart */}
