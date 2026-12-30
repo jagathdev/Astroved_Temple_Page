@@ -54,6 +54,8 @@ export function TempleDetailPage() {
   const [selectedVarIdx, setSelectedVarIdx] = useState(0);
   const [selectedSubIdx, setSelectedSubIdx] = useState(0);
   const [showStickyNav, setShowStickyNav] = useState(false);
+  const [activeSection, setActiveSection] = useState('ritual-packages');
+  const [suppressNavUntilScroll, setSuppressNavUntilScroll] = useState(false);
 
   useEffect(() => {
     setActiveRitual('pooja');
@@ -67,15 +69,82 @@ export function TempleDetailPage() {
     setSelectedSubIdx(0);
   }, [activeRitual]);
 
-  // Show sticky section navbar ONLY after user scrolls past the hero
+  // Show floating top pill navbar when scrolling past hero, then auto-hide after 3 seconds of idle
   useEffect(() => {
-    const onScroll = () => {
-      setShowStickyNav(window.scrollY > 360);
+    const sectionIds = [
+      'ritual-packages',
+      'pooja-details',
+      'abhishekam-details',
+      'homa-details',
+    ];
+
+    let hideTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const scheduleAutoHide = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        setShowStickyNav(false);
+      }, 2000);
     };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 360) {
+        setShowStickyNav(false);
+        if (hideTimer) clearTimeout(hideTimer);
+        return;
+      }
+
+      if (!suppressNavUntilScroll) {
+        setShowStickyNav(true);
+        scheduleAutoHide();
+      }
+
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 180) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onWheelOrTouch = () => {
+      if (suppressNavUntilScroll) {
+        setSuppressNavUntilScroll(false);
+      }
+      if (window.scrollY > 360) {
+        setShowStickyNav(true);
+        scheduleAutoHide();
+      }
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('wheel', onWheelOrTouch, { passive: true });
+    window.addEventListener('touchmove', onWheelOrTouch, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onWheelOrTouch);
+      window.removeEventListener('touchmove', onWheelOrTouch);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, [suppressNavUntilScroll]);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    e.preventDefault();
+    setActiveSection(id);
+    setSuppressNavUntilScroll(true);
+    setShowStickyNav(false);
+    document.getElementById(id)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
 
   const {
     data: products = [],
@@ -183,32 +252,40 @@ export function TempleDetailPage() {
     ];
 
   const sectionLinks = [
-    { label: 'Packages', href: '#ritual-packages' },
-    { label: 'Pooja', href: '#pooja-details' },
-    { label: 'Abhishekam', href: '#abhishekam-details' },
-    { label: 'Homa', href: '#homa-details' },
+    { id: 'ritual-packages', label: 'Packages', href: '#ritual-packages' },
+    { id: 'pooja-details', label: 'Pooja', href: '#pooja-details' },
+    { id: 'abhishekam-details', label: 'Abhishekam', href: '#abhishekam-details' },
+    { id: 'homa-details', label: 'Homa', href: '#homa-details' },
   ];
 
   return (
     <div className="parchment-bg">
-      {/* Sticky Section Navbar — hidden at top, shown only on scroll */}
+      {/* Floating Top Pill Navbar — appears on scroll, auto-hides after 3s of staying still */}
       <nav
         aria-label="Temple sections"
-        className={`fixed top-3 inset-x-0 z-30 flex justify-center px-4 transition-all duration-300 pointer-events-none ${showStickyNav
+        className={`fixed top-3.5 inset-x-0 z-30 flex justify-center px-3 sm:px-4 transition-all duration-300 pointer-events-none ${showStickyNav
           ? 'opacity-100 translate-y-0'
-          : 'opacity-0 -translate-y-4'
+          : 'opacity-0 -translate-y-6'
           }`}
       >
-        <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border-2 border-[#E5BC64] bg-[#FFF9F0]/95 px-2 py-1 shadow-lg backdrop-blur-md">
-          {sectionLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-3.5 py-1.5 text-xs font-bold text-[#7E1420] hover:bg-[#FFF0D1] transition-colors whitespace-nowrap"
-            >
-              {item.label}
-            </a>
-          ))}
+        <div className="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full border-2 border-[#D69E3A] ring-2 ring-[#FFE8AA]/70 bg-gradient-to-b from-[#FFFDF8] via-[#FFF8E8] to-[#FFEFCA] p-2 sm:p-2.5 shadow-[0_18px_42px_-10px_rgba(92,50,12,0.46)] backdrop-blur-md">
+          {sectionLinks.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`rounded-full px-4 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-[15px] font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${isActive
+                  ? 'crimson-cta-gradient text-white ring-1 ring-[#F6D37C] shadow-md scale-[1.03]'
+                  : 'text-[#7E1420] hover:bg-[#F5DFB0]/80'
+                  }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </div>
       </nav>
 
@@ -308,24 +385,36 @@ export function TempleDetailPage() {
       <SectionSplit />
 
       {/* 2. RITUAL PACKAGE SECTION */}
-      <section id="ritual-packages" className="py-8 sm:py-10 parchment-bg scroll-mt-16">
+      <section id="ritual-packages" className="py-8 sm:py-10 parchment-bg scroll-mt-24">
         <Container>
-          <div className="rounded-[24px] border-2 border-[#D4A246] bg-[#FFF8EA] p-5 sm:p-8 shadow-lg">
-            <div className="text-center mb-6">
+          <div className="relative overflow-hidden rounded-[28px] border-2 border-[#D4A246] bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EC] to-[#FFF2D6] p-5 sm:p-8 lg:p-9 shadow-[0_22px_54px_-22px_rgba(120,74,22,0.42)]">
+            {/* Top vermilion-gold-vermilion royal bar */}
+            <div
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#7E0D1B] via-[#F2C96B] to-[#7E0D1B]"
+              aria-hidden="true"
+            />
+            {/* Subtle inner ornamental frame */}
+            <div
+              className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#E5BC64]/35"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 text-center mb-6">
               <div className="inline-flex items-center gap-3">
-                <GoldFlourish className="hidden sm:block h-5 w-10" />
-                <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
+                <GoldFlourish className="hidden sm:block h-5 w-11" />
+                <span className="inline-block rounded-full crimson-ribbon px-8 py-2 font-display text-xl sm:text-2xl font-bold text-[#FBE09B] shadow-md">
                   Select Your Ritual Package
                 </span>
-                <GoldFlourish className="hidden sm:block h-5 w-10" flip />
+                <GoldFlourish className="hidden sm:block h-5 w-11" flip />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pb-6 mb-6 border-b border-[#E5C98E]">
+            {/* Segmented Golden Capsule Ritual Switcher */}
+            <div className="relative z-10 flex justify-center pb-6 mb-6 border-b border-[#E5C98E]/80">
               <div
                 role="tablist"
                 aria-label="Select ritual type"
-                className="flex flex-wrap items-center justify-center gap-2.5"
+                className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border-2 border-[#DFB65F] bg-[#F8E9C8]/90 p-1.5 shadow-inner"
               >
                 {ritualTabs.map((tab) => {
                   const Icon = tab.icon;
@@ -337,9 +426,9 @@ export function TempleDetailPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveRitual(tab.key)}
-                      className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer ${active
-                        ? 'crimson-cta-gradient text-white ring-2 ring-[#E5B95E]'
-                        : 'bg-[#F3DFB5] text-[#5B2711] border border-[#D4A246]/70 hover:bg-[#EBD19B]'
+                      className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 sm:px-7 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer ${active
+                        ? 'crimson-cta-gradient text-white shadow-md scale-[1.02]'
+                        : 'text-[#5B2711] hover:bg-[#FFF5DF]'
                         }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -378,22 +467,24 @@ export function TempleDetailPage() {
               </div>
             ) : activeProduct ? (
               <div className="space-y-6">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7E0D1B]">
                       {activeProduct.productName}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6B4A35]">
+                    <p className="mt-1 text-xs font-medium text-[#6B4A35]">
                       {activeProduct.departmentName} · Product #{activeProduct.productId}
                     </p>
                   </div>
-                  <ProductPrice
-                    sellingPrice={resolvedPrice.sellingPrice}
-                    listPrice={resolvedPrice.listPrice}
-                    currencySymbol={resolvedPrice.currencySymbol}
-                    currencyCode={resolvedPrice.currencyCode}
-                    size="lg"
-                  />
+                  <div className="inline-flex items-center self-start md:self-auto rounded-2xl border-2 border-[#E5BC64] bg-white px-5 py-2.5 shadow-sm">
+                    <ProductPrice
+                      sellingPrice={resolvedPrice.sellingPrice}
+                      listPrice={resolvedPrice.listPrice}
+                      currencySymbol={resolvedPrice.currencySymbol}
+                      currencyCode={resolvedPrice.currencyCode}
+                      size="lg"
+                    />
+                  </div>
                 </div>
 
                 {activeVariation && (
@@ -403,7 +494,7 @@ export function TempleDetailPage() {
                         ? `1. Select ${activeVariation.typeName || 'Offering Medium'}`
                         : `Select ${activeVariation.typeName || 'Package Duration'}`}
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                       {activeProduct.variations.map((v, idx) => {
                         const selected = idx === selectedVarIdx;
                         return (
@@ -414,20 +505,12 @@ export function TempleDetailPage() {
                               setSelectedVarIdx(idx);
                               setSelectedSubIdx(0);
                             }}
-                            className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${selected
-                              ? 'border-[#7E0D1B] bg-[#7E0D1B] text-white'
-                              : 'border-[#DFC07F] bg-white text-[#4B2314] hover:border-[#7E0D1B]'
+                            className={`relative flex items-center justify-center rounded-xl border-2 px-3.5 py-3 text-center text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${selected
+                              ? 'border-[#E5BC64] crimson-cta-gradient text-white shadow-[0_8px_20px_-6px_rgba(126,13,27,0.5)] -translate-y-0.5'
+                              : 'border-[#E5C98E] bg-white text-[#4B2314] shadow-xs hover:border-[#C89234] hover:bg-[#FFF7E6] hover:-translate-y-0.5'
                               }`}
                           >
-                            <span
-                              className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 flex items-center justify-center ${selected ? 'border-white' : 'border-[#B8893A]'
-                                }`}
-                            >
-                              {selected && (
-                                <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                              )}
-                            </span>
-                            <span className="truncate">{v.name}</span>
+                            <span className="leading-snug">{v.name}</span>
                           </button>
                         );
                       })}
@@ -461,12 +544,21 @@ export function TempleDetailPage() {
                   </div>
                 )}
 
-                <div className="pt-5 border-t border-[#E5C98E] flex justify-end">
+                <div className="relative z-10 pt-5 mt-2 border-t border-[#E5C98E]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center sm:text-left">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E1A26]">
+                      Selected Package
+                    </p>
+                    <p className="text-sm font-semibold text-[#3B241A]">
+                      {activeVariation?.name}
+                      {activeSubVariation ? ` · ${activeSubVariation.name}` : ''}
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={handleAddToCart}
                     disabled={resolvedPrice.sellingPrice === null}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full crimson-cta-gradient px-8 py-3 text-sm font-bold text-white whitespace-nowrap transition-transform hover:scale-[1.02] cursor-pointer disabled:opacity-50"
+                    className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-full crimson-cta-gradient px-9 py-3 text-sm font-bold text-white whitespace-nowrap shadow-md transition-transform hover:scale-[1.03] cursor-pointer disabled:opacity-50"
                   >
                     <ShoppingBag className="h-4 w-4" />
                     Add to Cart
