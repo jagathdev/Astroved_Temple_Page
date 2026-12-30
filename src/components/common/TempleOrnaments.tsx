@@ -1,3 +1,4 @@
+import { Globe, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react';
 import { PILLAR_ASSETS } from '../../config/assets';
 
 export function LotusEmblem({ className = 'h-6 w-8' }: { className?: string }) {
@@ -256,58 +257,32 @@ export function FallingPetalsOverlay() {
 
 export function TrustBar() {
   const items = [
-    { label: 'Divine Blessings for a Better Life', icon: 'lotus' as const },
-    { label: 'Trusted by Millions', icon: 'shield' as const },
-    { label: 'Worldwide Services', icon: 'globe' as const },
-    { label: 'Spiritual Support Always', icon: 'heart' as const },
+    { label: 'Divine Blessings', sub: 'Peace & prosperity', Icon: Sparkles },
+    { label: 'Trusted by Millions', sub: 'Devotees since 2000', Icon: ShieldCheck },
+    { label: 'Worldwide Services', sub: '120+ countries', Icon: Globe },
+    { label: 'Spiritual Support', sub: 'Always with you', Icon: HeartHandshake },
   ];
 
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-4">
-      <div className="rounded-2xl border border-[#E5BC64]/80 dark:border-[#F6CB6B]/45 bg-[#FFFDF8]/95 dark:bg-[#196B7D]/95 shadow-md backdrop-blur-sm">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E8C984]/60 dark:divide-[#F6CB6B]/25">
-          {items.map((item) => (
+      <div className="rounded-2xl border-2 border-[#E5BC64] crimson-cta-gradient shadow-[0_18px_42px_-16px_rgba(126,13,27,0.52)] overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E5BC64]/35">
+          {items.map(({ label, sub, Icon }) => (
             <div
-              key={item.label}
-              className="flex items-center justify-center gap-3 px-4 py-4 sm:py-5"
+              key={label}
+              className="flex items-center justify-center lg:justify-start gap-3.5 px-5 py-4 sm:py-5 transition-colors hover:bg-white/5"
             >
-              {item.icon === 'lotus' && <LotusEmblem className="h-7 w-9 shrink-0" />}
-              {item.icon === 'shield' && (
-                <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                  <path
-                    d="M16 3L5 7.5V15.5C5 22.3 9.7 27.6 16 29.5C22.3 27.6 27 22.3 27 15.5V7.5L16 3Z"
-                    fill="#E8AA34"
-                    stroke="#8E1A26"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M11.5 16L14.8 19.2L20.8 12.8"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                </svg>
-              )}
-              {item.icon === 'globe' && (
-                <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                  <circle cx="16" cy="16" r="12" fill="#E6F4F7" stroke="#0F4C5C" strokeWidth="1.5" />
-                  <ellipse cx="16" cy="16" rx="6" ry="12" fill="none" stroke="#D69E3A" strokeWidth="1.4" />
-                  <line x1="4" y1="16" x2="28" y2="16" stroke="#D69E3A" strokeWidth="1.4" />
-                </svg>
-              )}
-              {item.icon === 'heart' && (
-                <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                  <path
-                    d="M16 27C16 27 5 20 5 12C5 8.2 8 5.5 11.4 5.5C13.6 5.5 15.2 6.7 16 8.3C16.8 6.7 18.4 5.5 20.6 5.5C24 5.5 27 8.2 27 12C27 20 16 27 16 27Z"
-                    fill="#EC5E73"
-                  />
-                </svg>
-              )}
-              <span className="text-xs sm:text-[13px] font-semibold leading-snug text-[#2B1B14] dark:text-[#FFF9EE]">
-                {item.label}
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F5D88A]/80 bg-[#FFE08A]/15 text-[#FFE08A]">
+                <Icon className="h-5 w-5" strokeWidth={2} />
               </span>
+              <div className="min-w-0 text-left">
+                <p className="font-display text-sm sm:text-[15px] font-bold text-[#FFF6DE] leading-tight">
+                  {label}
+                </p>
+                <p className="mt-0.5 text-[11.5px] font-medium text-[#F5D88A]/90">
+                  {sub}
+                </p>
+              </div>
             </div>
           ))}
         </div>

@@ -111,8 +111,11 @@ export function SacredTemplesSection({
                     <TempleCardCrest className="w-full h-5 sm:h-7 drop-shadow-sm" />
                   </div>
 
-                  {/* Carved Double-Beveled Temple Arch Pavilion */}
-                  <div className="relative w-full flex flex-1 flex-col overflow-hidden rounded-t-[54px] sm:rounded-t-[98px] rounded-b-xl sm:rounded-b-2xl border-[1.5px] sm:border-2 border-[#D69E3A] dark:border-[#F6CB6B]/85 bg-gradient-to-b from-[#FFE6A3] via-[#D89F3C] to-[#9E6A1A] p-1 sm:p-1.5 pb-0 shadow-[0_10px_24px_-12px_rgba(92,50,12,0.34)] group-hover:shadow-[0_18px_36px_-12px_rgba(208,152,40,0.58)] transition-shadow duration-300">
+                  {/* Stepped Rectangular Hindu Temple Roof Lintel */}
+                  <div className="w-[78%] h-1.5 rounded-t-sm bg-gradient-to-r from-[#8E1A26] via-[#F2C96B] to-[#8E1A26] relative z-10" />
+
+                  {/* Carved Rectangular Hindu Sanctum Mandapam Frame */}
+                  <div className="relative w-full flex flex-1 flex-col overflow-hidden rounded-t-sm rounded-b-lg border-[1.5px] sm:border-2 border-[#D69E3A] bg-gradient-to-b from-[#FFE6A3] via-[#D89F3C] to-[#9E6A1A] p-1 sm:p-1.5 pb-0 shadow-[0_10px_24px_-12px_rgba(92,50,12,0.34)] group-hover:shadow-[0_18px_36px_-12px_rgba(208,152,40,0.58)] transition-shadow duration-300">
                     <FallingPetalsOverlay />
 
                     <div
@@ -120,7 +123,7 @@ export function SacredTemplesSection({
                       aria-hidden="true"
                     />
 
-                    <div className="relative aspect-[1/1.05] w-full overflow-hidden rounded-t-[48px] sm:rounded-t-[88px] rounded-b-lg sm:rounded-b-xl border border-[#FFF5D8]/90 bg-[#3C2416] dark:bg-[#0D4A58]">
+                    <div className="relative aspect-[1/1.05] w-full overflow-hidden rounded-sm border border-[#FFF5D8]/90 bg-[#3C2416]">
                       <SacredImage
                         src={temple.imageUrl}
                         fallbackSrc={temple.fallbackImage}

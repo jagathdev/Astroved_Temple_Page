@@ -108,21 +108,38 @@ export function HomeHeroSection({
                 <TempleCardCrest className="w-full h-7 sm:h-8 drop-shadow-md" />
               </div>
 
-              {/* Carved Double-Bordered Temple Arch */}
-              <div className="relative z-10 w-full rounded-t-[220px] sm:rounded-t-[250px] rounded-b-[24px] border-[3px] border-[#D69E3A] bg-gradient-to-b from-[#FFE8AA] via-[#D89F3C] to-[#9E6A1A] p-2 shadow-[0_24px_56px_-16px_rgba(168,112,20,0.48)] ring-2 ring-[#FFE9AD]/60">
-                <div className="overflow-hidden rounded-t-[210px] sm:rounded-t-[240px] rounded-b-[16px] border-2 border-[#FFF6DE] bg-[#1B334D]">
-                  <img
-                    src={TEMPLE_ART.heroCholaTempleHd}
-                    alt="Ancient Chola-style South Indian sandstone temple against a vibrant blue sky"
-                    className="w-full h-auto aspect-[4/3.6] sm:aspect-[4/3.8] lg:max-h-[430px] object-cover object-center"
+              {/* 3-Tier Stepped Dravidian Gopuram Roof */}
+              <div className="w-[46%] h-2 rounded-t-sm bg-gradient-to-r from-[#7E0D1B] via-[#FFE08A] to-[#7E0D1B] relative z-10 border-x border-t border-[#9E6A1A]/70" />
+              <div className="w-[66%] h-2.5 rounded-t-sm bg-gradient-to-b from-[#FFE8AA] via-[#D89F3C] to-[#9E6A1A] relative z-10 border-x-2 border-t border-[#7E0D1B]/60 shadow-sm" />
+              <div className="w-[88%] h-3 rounded-t-sm bg-gradient-to-r from-[#8E1A26] via-[#D69E3A] to-[#8E1A26] relative z-10 border-x-2 border-t border-[#FFE8AA]/70 shadow-sm" />
+
+              {/* Carved Double-Bordered Hindu Sanctum Frame with Fluted Pillars */}
+              <div className="relative z-10 w-full rounded-sm border-[3px] border-[#8E1A26] bg-gradient-to-b from-[#FFE8AA] via-[#D89F3C] to-[#9E6A1A] p-2.5 shadow-[0_26px_58px_-16px_rgba(142,26,38,0.42)] ring-2 ring-[#E5BC64]">
+                <div className="flex items-stretch gap-1.5">
+                  {/* Left Fluted Golden Pillar */}
+                  <div
+                    className="w-2.5 shrink-0 rounded-sm bg-gradient-to-r from-[#8C5B12] via-[#FFF0C2] to-[#8C5B12] border-y-2 border-[#7E0D1B]"
+                    aria-hidden="true"
+                  />
+                  {/* Crisp HD Temple Photo */}
+                  <div className="flex-1 min-w-0 overflow-hidden rounded-sm border-2 border-[#FFF6DE] bg-[#1B334D] shadow-inner">
+                    <img
+                      src={TEMPLE_ART.heroCholaTempleHd}
+                      alt="Ancient Chola-style South Indian sandstone temple against a vibrant blue sky"
+                      className="w-full h-auto aspect-[4/3.6] sm:aspect-[4/3.8] lg:max-h-[410px] object-cover object-center"
+                    />
+                  </div>
+                  {/* Right Fluted Golden Pillar */}
+                  <div
+                    className="w-2.5 shrink-0 rounded-sm bg-gradient-to-r from-[#8C5B12] via-[#FFF0C2] to-[#8C5B12] border-y-2 border-[#7E0D1B]"
+                    aria-hidden="true"
                   />
                 </div>
-                {/* Carved gold temple plinth base */}
-                <div
-                  className="mt-1.5 h-2 w-full rounded-full bg-gradient-to-r from-[#8C5B12] via-[#FFF1C6] to-[#8C5B12] opacity-90"
-                  aria-hidden="true"
-                />
               </div>
+
+              {/* 2-Step Carved Temple Plinth Base */}
+              <div className="relative z-10 w-[103%] h-2 rounded-b-sm bg-gradient-to-r from-[#7E0D1B] via-[#FFE08A] to-[#7E0D1B] shadow-md" />
+              <div className="relative z-10 w-[106%] h-2 rounded-b-md bg-gradient-to-b from-[#D69E3A] to-[#8C5B12] shadow-lg" />
 
               {/* Decorative stepped sandstone shadow line below plinth */}
               <div

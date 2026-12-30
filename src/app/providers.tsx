@@ -31,7 +31,7 @@ function FloatingBackControl() {
     <Link
       href="/"
       aria-label="Back to Home"
-      className="fixed top-3 left-[18px] sm:left-[32px] md:left-[54px] lg:left-[100px] xl:left-[152px] 2xl:left-[192px] z-40 inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-[#E5BC64] bg-[#FFFBF2]/95 px-3 text-xs font-bold text-[#7E1420] shadow-lg backdrop-blur-md transition-transform hover:scale-105"
+      className="hidden sm:inline-flex fixed top-3 left-[18px] sm:left-[32px] md:left-[54px] lg:left-[100px] xl:left-[152px] 2xl:left-[192px] z-40 h-10 items-center gap-1.5 rounded-full border-2 border-[#E5BC64] bg-[#FFFBF2]/95 px-3 text-xs font-bold text-[#7E1420] shadow-lg backdrop-blur-md transition-transform hover:scale-105"
     >
       <ArrowLeft className="h-4 w-4 shrink-0" />
       <span className="hidden sm:inline whitespace-nowrap">Temples</span>

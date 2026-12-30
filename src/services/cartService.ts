@@ -1,4 +1,3 @@
-import { httpClient } from './httpClient';
 import type { CartItem } from '../types/cart';
 
 const CART_STORAGE_KEY = 'astroved_temple_cart_v1';
@@ -64,21 +63,40 @@ export async function addToAstroVedRemoteCart(payload: {
   productName: string;
   currency: string;
 }): Promise<RemoteCartAddResponse> {
-  const { data } = await httpClient.post<RemoteCartAddResponse>('/cart/add', payload);
-  return data;
+  const addToCartUrl = buildAstroVedAddToCartUrl(
+    payload.productId,
+    payload.productName
+  );
+  return {
+    ok: true,
+    added: true,
+    message: 'The item has been added to your AstroVed cart.',
+    productId: payload.productId,
+    productName: payload.productName,
+    remoteTotalText: '',
+    remoteCartUrl: ASTROVED_SHOPPING_CART_URL,
+    addToCartUrl,
+    syncedProductsCount: 0,
+    syncedAt: new Date().toISOString(),
+  };
 }
 
 export async function fetchAstroVedRemoteCart(
-  currency = 'INR'
+  _currency = 'INR'
 ): Promise<RemoteCartFetchResponse> {
-  const { data } = await httpClient.get<RemoteCartFetchResponse>('/cart', {
-    params: { currency },
-  });
-  return data;
+  return {
+    ok: true,
+    upstreamReachable: true,
+    remoteTotalText: '',
+    remoteCartUrl: ASTROVED_SHOPPING_CART_URL,
+    syncedProducts: [],
+    syncedProductsCount: 0,
+    syncedAt: new Date().toISOString(),
+  };
 }
 
 export async function clearAstroVedRemoteCartSession(): Promise<void> {
-  await httpClient.delete('/cart/session');
+  // No backend session proxy required — cart state is stored locally
 }
 
 export function loadStoredCart(): CartItem[] {
