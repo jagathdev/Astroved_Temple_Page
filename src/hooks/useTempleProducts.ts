@@ -21,7 +21,7 @@ function resolveTabProductIds(temple: Temple, tab: TempleServiceTab): number[] {
     return [...(mapping[tab] ?? [])];
   }
 
-  // Fallback to verified live catalog items clearly marked as cross-temple rituals
+  // Only fetch the single primary product ID for each ritual tab (prevents redundant API calls)
   if (tab === 'all') {
     return [
       ...GLOBAL_RITUAL_PRODUCT_IDS.abhishekam.slice(0, 1),
@@ -29,7 +29,7 @@ function resolveTabProductIds(temple: Temple, tab: TempleServiceTab): number[] {
       ...GLOBAL_RITUAL_PRODUCT_IDS.pooja.slice(0, 1),
     ];
   }
-  return GLOBAL_RITUAL_PRODUCT_IDS[tab] ?? [];
+  return (GLOBAL_RITUAL_PRODUCT_IDS[tab] ?? []).slice(0, 1);
 }
 
 /**
@@ -39,7 +39,8 @@ function resolveTabProductIds(temple: Temple, tab: TempleServiceTab): number[] {
 export function useTempleProducts(
   temple: Temple | undefined,
   activeTab: TempleServiceTab,
-  currency: SupportedCurrency
+  currency: SupportedCurrency,
+  enabled = true
 ) {
   const ids = temple ? resolveTabProductIds(temple, activeTab) : [];
   const categoryHint: RitualCategory =
@@ -48,13 +49,13 @@ export function useTempleProducts(
   return useQuery({
     queryKey: [
       'temple-products',
-      temple?.slug ?? 'unknown',
+      temple?.slug,
       activeTab,
       currency,
       ids.join(','),
     ],
     queryFn: () => getTempleProducts(ids, categoryHint, currency),
-    enabled: Boolean(temple) && ids.length > 0,
+    enabled: enabled && Boolean(temple) && ids.length > 0,
     staleTime: 5 * 60 * 1000,
     gcTime: 15 * 60 * 1000,
     retry: 1,

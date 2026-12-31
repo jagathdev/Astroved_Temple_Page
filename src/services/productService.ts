@@ -14,23 +14,46 @@ function getApiBaseUrl(): string {
   return (envUrl || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&amp;?/gi, '&')
+    .replace(/&lt;?/gi, '<')
+    .replace(/&gt;?/gi, '>')
+    .replace(/&quot;?/gi, '"')
+    .replace(/&#39;?|&apos;?/gi, "'")
+    .replace(/&rsquo;?/gi, '’')
+    .replace(/&lsquo;?/gi, '‘')
+    .replace(/&rdquo;?/gi, '”')
+    .replace(/&ldquo;?/gi, '“')
+    .replace(/&ndash;?/gi, '–')
+    .replace(/&mdash;?/gi, '—')
+    .replace(/&nbsp;?/gi, ' ');
+}
+
 function stripHtml(raw: unknown): string {
   if (typeof raw !== 'string') return '';
-  return raw
+  // 1. Decode entities FIRST (twice for double-encoded strings like &amp;rsquo;)
+  let text = decodeHtmlEntities(decodeHtmlEntities(raw));
+  // 2. Remove comments, scripts, styles, hidden display:none blocks, and legacy nav menu
+  text = text
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<div[^>]*style=["'][^"']*display\s*:\s*none[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, ' ')
+    .replace(/<div[^>]*class=["'][^"']*detail-header[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, ' ')
+    // 3. Preserve clean paragraph & list breaks
+    .replace(/<\/(p|div|h1|h2|h3|h4|h5|h6|li)>/gi, '\n\n')
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/p>/gi, '\n\n')
+    .replace(/<li[^>]*>/gi, '• ')
+    // 4. Strip ALL remaining HTML tags
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
+    // 5. Clean stray entities and normalize whitespace
+    .replace(/&#\d+;/g, ' ')
     .replace(/[ \t]+/g, ' ')
+    .replace(/\n[ \t]+/g, '\n')
     .replace(/\n\s*\n\s*\n+/g, '\n\n')
     .trim();
+  return text;
 }
 
 function sanitizeImageUrl(url: unknown): string {

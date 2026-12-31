@@ -50,44 +50,41 @@ export const RITUAL_CATEGORY_META: Array<{
   description: string;
   image: string;
 }> = [
-  {
-    key: 'abhishekam',
-    title: 'Abhishekam',
-    subtitle: 'Sacred Hydration Rituals',
-    description:
-      'Eight auspicious offerings including milk, honey, rose water, and sandalwood paste bathed over consecrated deities.',
-    image: GENERATED_ASSETS.categoryAbhishekam,
-  },
-  {
-    key: 'homa',
-    title: 'Homa',
-    subtitle: 'Vedic Fire Labs',
-    description:
-      'Traditional sacred fire ceremonies invoking planetary harmony, obstacle removal, and enduring abundance.',
-    image: GENERATED_ASSETS.categoryHoma,
-  },
-  {
-    key: 'pooja',
-    title: 'Pooja',
-    subtitle: 'Daily Archana & Offerings',
-    description:
-      'Dedicated Vedic prayers performed on your behalf across 7 to 365 days at consecrated temple sanctums.',
-    image: GENERATED_ASSETS.categoryPooja,
-  },
-  {
-    key: 'special',
-    title: 'Special Services',
-    subtitle: 'Combined Temple Remedies',
-    description:
-      'Curated multi-ritual packages pairing fire labs with extended hydration ceremonies for milestone prayers.',
-    image: GENERATED_ASSETS.categorySpecial,
-  },
-];
+    {
+      key: 'abhishekam',
+      title: 'Abhishekam',
+      subtitle: 'Sacred Hydration Rituals',
+      description:
+        'Eight auspicious offerings including milk, honey, rose water, and sandalwood paste bathed over consecrated deities.',
+      image: GENERATED_ASSETS.categoryAbhishekam,
+    },
+    {
+      key: 'homa',
+      title: 'Homa',
+      subtitle: 'Vedic Fire Labs',
+      description:
+        'Traditional sacred fire ceremonies invoking planetary harmony, obstacle removal, and enduring abundance.',
+      image: GENERATED_ASSETS.categoryHoma,
+    },
+    {
+      key: 'pooja',
+      title: 'Pooja',
+      subtitle: 'Daily Archana & Offerings',
+      description:
+        'Dedicated Vedic prayers performed on your behalf across 7 to 365 days at consecrated temple sanctums.',
+      image: GENERATED_ASSETS.categoryPooja,
+    },
+    {
+      key: 'special',
+      title: 'Special Services',
+      subtitle: 'Combined Temple Remedies',
+      description:
+        'Curated multi-ritual packages pairing fire labs with extended hydration ceremonies for milestone prayers.',
+      image: GENERATED_ASSETS.categorySpecial,
+    },
+  ];
 
 export const CURRENCY_OPTIONS: CurrencyMeta[] = [
   { code: 'INR', label: 'INR (₹)', symbol: '₹' },
-  { code: 'USD', label: 'USD ($)', symbol: 'US $' },
-  { code: 'EUR', label: 'EUR (€)', symbol: '€' },
-  { code: 'GBP', label: 'GBP (£)', symbol: '£' },
-  { code: 'SGD', label: 'SGD (S$)', symbol: 'S$' },
+  { code: 'USD', label: 'USD ($)', symbol: 'US $' }
 ];

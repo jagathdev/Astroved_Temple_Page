@@ -1,3 +1,17 @@
+function getCurrencySymbolFromCookie(): string {
+  if (typeof document === 'undefined') return '';
+  const parts = document.cookie.split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    if (key.toLowerCase() === 'currencysymbol') {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return '';
+}
+
 export function formatPrice(
   amount: number | null | undefined,
   currencySymbol = '₹',
@@ -15,20 +29,9 @@ export function formatPrice(
     maximumFractionDigits: hasDecimals ? 2 : 0,
   }).format(amount);
 
-  const prefix =
-    currencyCode === 'INR'
-      ? '₹'
-      : currencyCode === 'USD'
-        ? 'US $'
-        : currencyCode === 'EUR'
-          ? '€'
-          : currencyCode === 'GBP'
-            ? '£'
-            : currencyCode === 'SGD'
-              ? 'S$'
-              : currencySymbol;
+  const prefix = getCurrencySymbolFromCookie() || currencySymbol;
 
-  return `${prefix}${formattedNumber}`;
+  return prefix ? `${prefix} ${formattedNumber}` : formattedNumber;
 }
 
 export function getDiscountPercent(

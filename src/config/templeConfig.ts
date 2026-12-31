@@ -106,7 +106,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2110,
     slug: 'ketu',
-    name: 'Ketu Bhagavan Temple',
+    name: 'AstroVed Temple Services for Ketu',
     deity: 'Lord Ketu (Descending Node)',
     tradition: 'Navagraha',
     location: 'Keezhperumpallam Tradition · Tamil Nadu',
@@ -122,7 +122,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1520,
     slug: 'lakshmi-narayan',
-    name: 'Lakshmi Narayana Temple',
+    name: 'AstroVed Temple Services for Lakshmi Narayana ',
     deity: 'Lord Narayana & Goddess Lakshmi',
     tradition: 'Vishnu & Krishna',
     location: 'Vellore & Chennai Sanctum Tradition · Tamil Nadu',
@@ -139,7 +139,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2015,
     slug: 'budhan-bhagavan-temple',
-    name: 'Budhan Bhagavan Temple',
+    name: 'AstroVed Temple Services for Budhan Bhagavan',
     deity: 'Lord Budha (Mercury)',
     tradition: 'Navagraha',
     location: 'Thiruvenkadu Tradition · Tamil Nadu',
@@ -151,7 +151,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2062,
     slug: 'rahu-bhagavan-temple',
-    name: 'Rahu Bhagavan Temple',
+    name: 'AstroVed Temple Services for Rahu Bhagavan ',
     deity: 'Lord Rahu (Ascending Node)',
     tradition: 'Navagraha',
     location: 'Thirunageswaram Tradition · Tamil Nadu',
@@ -164,7 +164,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2027,
     slug: 'guru-bhagavan-temple',
-    name: 'Guru Bhagavan Temple',
+    name: 'AstroVed Temple Services for Guru Bhagavan ',
     deity: 'Lord Brihaspati (Jupiter)',
     tradition: 'Navagraha',
     location: 'Alangudi Tradition · Tamil Nadu',
@@ -177,7 +177,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2039,
     slug: 'chevvai-bhagavan-temple',
-    name: 'Chevvai Bhagavan Temple',
+    name: 'AstroVed Temple Services for Chevvai Bhagavan ',
     deity: 'Lord Mangal (Mars)',
     tradition: 'Navagraha',
     location: 'Vaitheeswaran Koil Tradition · Tamil Nadu',
@@ -189,7 +189,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2050,
     slug: 'sukra-bhagavan-temple',
-    name: 'Shukra Bhagavan Temple',
+    name: 'AstroVed Temple Services for Shukra Bhagavan',
     deity: 'Lord Shukra (Venus)',
     tradition: 'Navagraha',
     location: 'Kanjanur Tradition · Tamil Nadu',
@@ -201,7 +201,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2071,
     slug: 'chandra-bhagavan-temple',
-    name: 'Chandra Bhagavan Temple',
+    name: 'AstroVed Temple Services for Chandra Bhagavan',
     deity: 'Lord Chandra (Moon)',
     tradition: 'Navagraha',
     location: 'Thingaloor Tradition · Tamil Nadu',
@@ -213,7 +213,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2079,
     slug: 'shani-bhagavan-temple',
-    name: 'Shani Bhagavan Temple',
+    name: 'AstroVed Temple Services for Shani Bhagavan',
     deity: 'Lord Shani (Saturn)',
     tradition: 'Navagraha',
     location: 'Thirunallar Tradition · Karaikal',
@@ -226,7 +226,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 2087,
     slug: 'surya-bhagavan-temple',
-    name: 'Surya Bhagavan Temple',
+    name: 'AstroVed Temple Services for Surya Bhagavan',
     deity: 'Lord Surya (Sun)',
     tradition: 'Navagraha',
     location: 'Suriyanar Koil Tradition · Tamil Nadu',
@@ -238,7 +238,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 83,
     slug: 'ganesha-statue',
-    name: 'Ganesha Temple',
+    name: 'AstroVed Temple Services for Ganesha',
     deity: 'Lord Maha Ganapati',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Chennai',
@@ -251,7 +251,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 922,
     slug: 'vyasa-draupadi',
-    name: 'Vyasa Draupadi Temple',
+    name: 'AstroVed Temple Services for Vyasa Draupadi',
     deity: 'Sage Vyasa & Draupadi',
     tradition: 'Siddhas & Guardians',
     location: 'AstroVed Sanctum · Chennai',
@@ -265,7 +265,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 241,
     slug: 'shiva-lingam',
-    name: 'Shiva Lingam Temple',
+    name: 'AstroVed Temple Services for Shiva Lingam ',
     deity: 'Lord Shiva',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Chennai',
@@ -278,7 +278,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1565,
     slug: 'navagraha',
-    name: 'Navagraha Temple',
+    name: 'AstroVed Temple Services for Navagraha',
     deity: 'Nine Planetary Deities',
     tradition: 'Navagraha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -291,7 +291,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 657,
     slug: 'dhanvantri',
-    name: 'Dhanvantri Temple',
+    name: 'AstroVed Temple Services for Dhanvantri',
     deity: 'Lord Dhanvantri',
     tradition: 'Vishnu & Krishna',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -303,7 +303,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 703,
     slug: 'nandi',
-    name: 'Nandi Temple',
+    name: 'AstroVed Temple Services for Nandi',
     deity: 'Lord Nandi',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -315,7 +315,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 256,
     slug: 'varahi-devi',
-    name: 'Varahi Amman Temple',
+    name: 'AstroVed Temple Services for Varahi Amman',
     deity: 'Goddess Varahi',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -327,7 +327,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 709,
     slug: 'pratyangira-devi',
-    name: 'Pratyangira Devi Temple',
+    name: 'AstroVed Temple Services for Pratyangira Devi',
     deity: 'Goddess Maha Pratyangira',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -339,7 +339,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 812,
     slug: 'lakshmi-devi',
-    name: 'Lakshmi Devi Temple',
+    name: 'AstroVed Temple Services for Lakshmi Devi',
     deity: 'Goddess Maha Lakshmi',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -352,7 +352,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 720,
     slug: 'murugan',
-    name: 'Muruga Temple',
+    name: 'AstroVed Temple Services for Muruga',
     deity: 'Lord Subramanya (Muruga)',
     tradition: 'Shiva & Muruga',
     location: 'Six Abodes Tradition · Tamil Nadu',
@@ -365,7 +365,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 729,
     slug: 'maha-vishnu',
-    name: 'Maha Vishnu Temple',
+    name: 'AstroVed Temple Services for Maha Vishnu ',
     deity: 'Lord Maha Vishnu',
     tradition: 'Vishnu & Krishna',
     location: 'Divya Desam Tradition · Tamil Nadu',
@@ -377,7 +377,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 646,
     slug: 'goddess-angali',
-    name: 'Goddess Angali Temple',
+    name: 'AstroVed Temple Services for Goddess Angali',
     deity: 'Goddess Angali',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -389,7 +389,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 264,
     slug: 'shreem-brzee-lakshmi',
-    name: 'Shreem Brzee Lakshmi Temple',
+    name: 'AstroVed Temple Services for Shreem Brzee Lakshmi ',
     deity: 'Goddess Shreem Brzee Lakshmi',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Chennai',
@@ -401,7 +401,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 839,
     slug: 'ganesha-anjenaya',
-    name: 'Ganesha Anjaneya Temple',
+    name: 'AstroVed Temple Services for Ganesha Anjaneya',
     deity: 'Lord Ganesha & Lord Hanuman',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -413,7 +413,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 821,
     slug: 'saraswati',
-    name: 'Saraswati Temple',
+    name: 'AstroVed Temple Services for Saraswati',
     deity: 'Goddess Saraswati',
     tradition: 'Divine Feminine',
     location: 'Koothanur Tradition · Tamil Nadu',
@@ -425,7 +425,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 638,
     slug: 'agastya-rishi',
-    name: 'Agastya Rishi Temple',
+    name: 'AstroVed Temple Services for Agastya Rishi',
     deity: 'Sage Agastya',
     tradition: 'Siddhas & Guardians',
     location: 'Pothigai Hills Tradition · Tamil Nadu',
@@ -449,7 +449,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 670,
     slug: 'chakrathalwar',
-    name: 'Chakrathalwar Temple',
+    name: 'AstroVed Temple Services for Chakrathalwar ',
     deity: 'Lord Sudarshana Chakrathalwar',
     tradition: 'Vishnu & Krishna',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -461,7 +461,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 779,
     slug: 'ayyappa',
-    name: 'Ayyappa Temple',
+    name: 'AstroVed Temple Services for Ayyappa ',
     deity: 'Lord Ayyappa (Dharma Sastha)',
     tradition: 'Shiva & Muruga',
     location: 'Sabarimala Tradition · Kerala & TN',
@@ -485,7 +485,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 997,
     slug: 'siddhi-buddhi-ganapathi',
-    name: 'Siddhi Buddhi Ganapati Temple',
+    name: 'AstroVed Temple Services for Siddhi Buddhi Ganapati',
     deity: 'Lord Ganesha with Siddhi & Buddhi',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -509,7 +509,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1448,
     slug: 'hayagriva',
-    name: 'Hayagriva Temple',
+    name: 'AstroVed Temple Services for Hayagriva',
     deity: 'Lord Lakshmi Hayagriva',
     tradition: 'Vishnu & Krishna',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -521,7 +521,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1427,
     slug: 'maa-durga',
-    name: 'Durga Devi Temple',
+    name: 'AstroVed Temple Services for Durga Devi ',
     deity: 'Goddess Maha Durga',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -533,7 +533,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1475,
     slug: 'kaala-bhairava',
-    name: 'Kala Bhairava Temple',
+    name: 'AstroVed Temple Services for Kala Bhairava ',
     deity: 'Lord Kala Bhairava',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -545,7 +545,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1442,
     slug: 'hanuman',
-    name: 'Hanuman Temple',
+    name: 'AstroVed Temple Services for Hanuman',
     deity: 'Lord Anjaneya (Hanuman)',
     tradition: 'Siddhas & Guardians',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -557,7 +557,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1484,
     slug: 'heramba-ganapati',
-    name: 'Heramba Ganapati Temple',
+    name: 'AstroVed Temple Services for Heramba Ganapati',
     deity: 'Five-Faced Heramba Ganapati',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -569,7 +569,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1673,
     slug: 'lord-bala-murugan',
-    name: 'Bala Muruga Temple',
+    name: 'AstroVed Temple Services for Bala Muruga',
     deity: 'Lord Bala Subramanya',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -581,7 +581,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1668,
     slug: 'kamadhenu-cow',
-    name: 'Kamadhenu Temple',
+    name: 'AstroVed Temple Services for Kamadhenu',
     deity: 'Sacred Kamadhenu',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -605,7 +605,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1678,
     slug: 'haridra-ganapati',
-    name: 'Haridra Ganapati Temple',
+    name: 'AstroVed Temple Services for Haridra Ganapati',
     deity: 'Turmeric-Hued Haridra Ganapati',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -629,7 +629,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1537,
     slug: 'narasimha',
-    name: 'Narasimha Temple',
+    name: 'AstroVed Temple Services for Narasimha ',
     deity: 'Lord Lakshmi Narasimha',
     tradition: 'Vishnu & Krishna',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -641,7 +641,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1455,
     slug: 'shri-krishna',
-    name: 'Shri Krishna Temple',
+    name: 'AstroVed Temple Services for Shri Krishna ',
     deity: 'Lord Shri Krishna',
     tradition: 'Vishnu & Krishna',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -654,7 +654,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1584,
     slug: 'lakshmi-kuberar',
-    name: 'Lakshmi Kubera Temple',
+    name: 'AstroVed Temple Services for Lakshmi Kubera',
     deity: 'Goddess Lakshmi & Lord Kubera',
     tradition: 'Divine Feminine',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -666,7 +666,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1575,
     slug: 'natarajar',
-    name: 'Nataraja Temple',
+    name: 'AstroVed Temple Services for Nataraja ',
     deity: 'Lord Nataraja (Cosmic Dancer)',
     tradition: 'Shiva & Muruga',
     location: 'Chidambaram Tradition · Tamil Nadu',
@@ -678,7 +678,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1547,
     slug: 'nalvar',
-    name: 'Nalvar Temple',
+    name: 'AstroVed Temple Services for Nalvar ',
     deity: 'Four Saiva Saints (Nalvar)',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -690,7 +690,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1663,
     slug: 'panchamukhi-ganesha',
-    name: 'Panchamukhi Ganesha Temple',
+    name: 'AstroVed Temple Services for Panchamukhi Ganesha ',
     deity: 'Five-Faced Ganesha',
     tradition: 'Ganesha',
     location: 'AstroVed Sanctum · Tamil Nadu',
@@ -702,7 +702,7 @@ const TEMPLE_SEEDS: RawTempleSeed[] = [
   {
     id: 1528,
     slug: 'sharabha',
-    name: 'Sarabeshwara Temple',
+    name: 'AstroVed Temple Services for Sarabeshwara',
     deity: 'Lord Sarabeshwara',
     tradition: 'Shiva & Muruga',
     location: 'AstroVed Sanctum · Tamil Nadu',

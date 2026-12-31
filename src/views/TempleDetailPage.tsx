@@ -16,15 +16,9 @@ import {
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
-  PILLAR_ASSETS,
   getAstroVedTempleImage,
   getTempleArtwork,
 } from '../config/assets';
-import {
-  getAbhishekamMediums,
-  getHomaDetails,
-  getPoojaDetails,
-} from '../config/ritualDetailsConfig';
 import { Container } from '../components/common/Container';
 import { SacredImage } from '../components/common/SacredImage';
 import {
@@ -36,7 +30,6 @@ import {
 } from '../components/common/TempleOrnaments';
 import { SectionSplit } from '../components/home/SectionSplit';
 import { ProductPrice } from '../components/products/ProductPrice';
-import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTempleProducts } from '../hooks/useTempleProducts';
 import { getTempleBySlug } from '../services/templeService';
@@ -47,10 +40,13 @@ type RitualChoice = 'pooja' | 'abhishekam' | 'homa';
 export function TempleDetailPage() {
   const params = useParams<{ slug?: string }>();
   const slug = Array.isArray(params?.slug) ? params.slug[0] : (params?.slug ?? '');
-  const { currency } = useCurrency();
-  const { addItem } = useCart();
+  const { currency, currencySymbol, isCurrencyReady } = useCurrency();
 
   const temple = getTempleBySlug(slug);
+
+  const [apiPoojaData, setApiPoojaData] = useState<Record<string, unknown> | null>(null);
+  const [apiHomaData, setApiHomaData] = useState<Record<string, unknown> | null>(null);
+  const [apiAbishekamData, setApiAbishekamData] = useState<Record<string, unknown> | null>(null);
 
   const [activeRitual, setActiveRitual] = useState<RitualChoice>('pooja');
   const [selectedVarIdx, setSelectedVarIdx] = useState(0);
@@ -58,19 +54,9 @@ export function TempleDetailPage() {
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [activeSection, setActiveSection] = useState('ritual-packages');
   const [suppressNavUntilScroll, setSuppressNavUntilScroll] = useState(false);
-  const [activePoojaStep, setActivePoojaStep] = useState(0);
-  const [activeAbhishekamIdx, setActiveAbhishekamIdx] = useState(0);
   const [cartConfirmOpen, setCartConfirmOpen] = useState(false);
   const [cartFetchHtml, setCartFetchHtml] = useState('');
   const [isCartLoading, setIsCartLoading] = useState(false);
-
-  // Auto-advance the Pooja Procedure timeline animation (1 -> 2 -> 3 -> 4 -> loop)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActivePoojaStep((prev) => (prev + 1) % 4);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     setActiveRitual('pooja');
@@ -162,14 +148,106 @@ export function TempleDetailPage() {
   };
 
   const {
-    data: products = [],
-    isLoading,
-    isError,
-    error,
-    refetch,
-  } = useTempleProducts(temple, activeRitual, currency);
+    data: poojaProducts = [],
+    isLoading: isPoojaLoading,
+    isError: isPoojaError,
+    error: poojaError,
+    refetch: refetchPooja,
+  } = useTempleProducts(temple, 'pooja', currency, isCurrencyReady);
 
-  const activeProduct: TempleProduct | undefined = products[0];
+  const {
+    data: abhishekamProducts = [],
+    isLoading: isAbhishekamLoading,
+    isError: isAbhishekamError,
+    error: abhishekamError,
+    refetch: refetchAbhishekam,
+  } = useTempleProducts(temple, 'abhishekam', currency, isCurrencyReady);
+
+  const {
+    data: homaProducts = [],
+    isLoading: isHomaLoading,
+    isError: isHomaError,
+    error: homaError,
+    refetch: refetchHoma,
+  } = useTempleProducts(temple, 'homa', currency, isCurrencyReady);
+
+  const poojaProduct: TempleProduct | undefined = poojaProducts[0];
+  const abhishekamProduct: TempleProduct | undefined = abhishekamProducts[0];
+  const homaProduct: TempleProduct | undefined = homaProducts[0];
+
+  const activeProduct: TempleProduct | undefined =
+    activeRitual === 'pooja'
+      ? poojaProduct
+      : activeRitual === 'abhishekam'
+        ? abhishekamProduct
+        : homaProduct;
+  const isLoading =
+    activeRitual === 'pooja'
+      ? isPoojaLoading
+      : activeRitual === 'abhishekam'
+        ? isAbhishekamLoading
+        : isHomaLoading;
+  const isError =
+    activeRitual === 'pooja'
+      ? isPoojaError
+      : activeRitual === 'abhishekam'
+        ? isAbhishekamError
+        : isHomaError;
+  const error =
+    activeRitual === 'pooja'
+      ? poojaError
+      : activeRitual === 'abhishekam'
+        ? abhishekamError
+        : homaError;
+  const refetch =
+    activeRitual === 'pooja'
+      ? refetchPooja
+      : activeRitual === 'abhishekam'
+        ? refetchAbhishekam
+        : refetchHoma;
+
+  useEffect(() => {
+    const baseUrl = process.env.NEXT_PUBLIC_ASTROVED_API_BASE_URL?.trim();
+    const poojaId = poojaProduct?.productId;
+    const homaId = homaProduct?.productId;
+    const abhishekamId = abhishekamProduct?.productId;
+
+    if (!baseUrl || !poojaId || !homaId || !abhishekamId) return;
+
+    const cleanBaseUrl = baseUrl.replace(/\/+$/, '');
+
+    const fetchAllRituals = async () => {
+      try {
+        const poojaUrl = `${cleanBaseUrl}/${poojaId}/en-US/${currency}/1`;
+        const homaUrl = `${cleanBaseUrl}/${homaId}/en-US/${currency}/1`;
+        const abhishekamUrl = `${cleanBaseUrl}/${abhishekamId}/en-US/${currency}/1`;
+
+        const [poojaRes, homaRes, abhishekamRes] = await Promise.all([
+          fetch(poojaUrl, { headers: { Accept: 'application/json' } }),
+          fetch(homaUrl, { headers: { Accept: 'application/json' } }),
+          fetch(abhishekamUrl, { headers: { Accept: 'application/json' } }),
+        ]);
+
+        const [poojaData, homaData, abhishekamData] = await Promise.all([
+          poojaRes.json(),
+          homaRes.json(),
+          abhishekamRes.json(),
+        ]);
+
+        setApiPoojaData(poojaData);
+        setApiHomaData(homaData);
+        setApiAbishekamData(abhishekamData);
+
+        console.log('Pooja API Response:', { productId: poojaId, apiUrl: poojaUrl, data: poojaData });
+        console.log('Homa API Response:', { productId: homaId, apiUrl: homaUrl, data: homaData });
+        console.log('Abhishekam API Response:', { productId: abhishekamId, apiUrl: abhishekamUrl, data: abhishekamData });
+      } catch (err) {
+        console.error('AstroVed API Error:', err);
+      }
+    };
+
+    fetchAllRituals();
+  }, [poojaProduct?.productId, homaProduct?.productId, abhishekamProduct?.productId, currency]);
   const activeVariation = activeProduct?.variations[selectedVarIdx];
   const hasSubVariations = Boolean(
     activeVariation && activeVariation.subVariations.length > 0
@@ -179,23 +257,52 @@ export function TempleDetailPage() {
     activeVariation?.subVariations[0]
     : undefined;
 
+  const activeApiData =
+    activeRitual === 'pooja'
+      ? apiPoojaData
+      : activeRitual === 'abhishekam'
+        ? apiAbishekamData
+        : apiHomaData;
+
   const resolvedPrice = useMemo(() => {
+    const priceList = Array.isArray(activeApiData?.ProductPriceList)
+      ? (activeApiData.ProductPriceList as Array<{
+        CurrencyCode?: string;
+        ListPrice?: number;
+        SellingPrice?: number;
+      }>)
+      : [];
+    const matchedApiPrice = priceList.find(
+      (item) => item.CurrencyCode?.toUpperCase() === currency.toUpperCase()
+    );
+
+    if (matchedApiPrice && typeof matchedApiPrice.SellingPrice === 'number') {
+      return {
+        sellingPrice: matchedApiPrice.SellingPrice,
+        listPrice:
+          typeof matchedApiPrice.ListPrice === 'number' && matchedApiPrice.ListPrice > 0
+            ? matchedApiPrice.ListPrice
+            : null,
+        currencyCode: matchedApiPrice.CurrencyCode ?? currency,
+        currencySymbol: currencySymbol || '',
+      };
+    }
+
     if (activeSubVariation) {
       return {
         sellingPrice: activeSubVariation.sellingPrice,
         listPrice: activeSubVariation.listPrice,
         currencyCode: activeSubVariation.currencyCode,
-        currencySymbol: activeSubVariation.currencySymbol,
+        currencySymbol: currencySymbol || activeSubVariation.currencySymbol,
       };
     }
     return {
       sellingPrice: activeVariation?.sellingPrice ?? null,
       listPrice: activeVariation?.listPrice ?? null,
       currencyCode: activeVariation?.currencyCode ?? currency,
-      currencySymbol:
-        activeVariation?.currencySymbol ?? (currency === 'INR' ? '₹' : 'US $'),
+      currencySymbol: currencySymbol || activeVariation?.currencySymbol || '',
     };
-  }, [activeVariation, activeSubVariation, currency]);
+  }, [activeApiData, activeVariation, activeSubVariation, currency, currencySymbol]);
 
   const jumpToPackage = (ritual: RitualChoice) => {
     setActiveRitual(ritual);
@@ -227,9 +334,6 @@ export function TempleDetailPage() {
     .replace(/^Lord\s+|^Goddess\s+/i, '')
     .split('(')[0]
     .trim();
-  const abhishekamMediums = getAbhishekamMediums(shortDeity);
-  const homaInfo = getHomaDetails(temple);
-  const poojaInfo = getPoojaDetails(temple);
 
   const handleAddToCart = async () => {
     if (!activeProduct || !activeVariation || resolvedPrice.sellingPrice === null) {
@@ -237,11 +341,9 @@ export function TempleDetailPage() {
     }
 
     const cartAddUrl =
-      process.env.NEXT_PUBLIC_ASTROVED_CART_URL?.trim() ||
-      'https://www.astroved.com/Cart.aspx';
+      process.env.NEXT_PUBLIC_ASTROVED_CART_URL;
     const cartFetchUrl =
-      process.env.NEXT_PUBLIC_ASTROVED_CART_FETCH_URL?.trim() ||
-      'https://www.astroved.com/mycartphp.aspx';
+      process.env.NEXT_PUBLIC_ASTROVED_CART_FETCH_URL;
 
     const params = new URLSearchParams({
       id: String(activeProduct.productId),
@@ -252,31 +354,34 @@ export function TempleDetailPage() {
     setCartFetchHtml('');
 
     // 1. Send only product id to add to AstroVed cart (no new tab)
-    try {
-      await fetch(`${cartAddUrl}?${params.toString()}`, {
-        method: 'GET',
-        credentials: 'include',
-        mode: 'no-cors',
-      });
-    } catch {
-      // Ignore network/CORS errors on no-cors request
+    if (cartAddUrl) {
+      try {
+        await fetch(`${cartAddUrl}?${params.toString()}`, {
+          method: 'GET',
+          credentials: 'include',
+          mode: 'no-cors',
+        });
+      } catch {
+        // Ignore network/CORS errors on no-cors request
+      }
     }
 
     // 2. Fetch cart details from NEXT_PUBLIC_ASTROVED_CART_FETCH_URL
-    try {
-      const res = await fetch(cartFetchUrl, {
-        method: 'GET',
-        credentials: 'include',
-      });
-      if (res.ok) {
-        const html = await res.text();
-        setCartFetchHtml(html);
+    if (cartFetchUrl) {
+      try {
+        const res = await fetch(cartFetchUrl, {
+          method: 'GET',
+          credentials: 'include',
+        });
+        if (res.ok) {
+          const html = await res.text();
+          setCartFetchHtml(html);
+        }
+      } catch {
+        // CORS may block reading cross-origin HTML directly in the browser
       }
-    } catch {
-      // CORS may block reading cross-origin HTML directly in the browser
-    } finally {
-      setIsCartLoading(false);
     }
+    setIsCartLoading(false);
   };
 
   const ritualTabs: Array<{
@@ -356,7 +461,7 @@ export function TempleDetailPage() {
               </p>
 
               <p className="hidden lg:block mt-3 max-w-lg text-[15px] leading-relaxed text-[#523A2D]">
-                {temple.aboutDescription}
+                {abhishekamProduct?.shortDescription || poojaProduct?.shortDescription || homaProduct?.shortDescription}
               </p>
 
               <div className="hidden lg:flex mt-5 items-center">
@@ -422,7 +527,7 @@ export function TempleDetailPage() {
             {/* Mobile Description & CTA */}
             <div className="order-3 lg:hidden text-center flex flex-col items-center">
               <p className="max-w-md text-[13.5px] sm:text-sm leading-relaxed text-[#523A2D]">
-                {temple.aboutDescription}
+                {abhishekamProduct?.shortDescription || poojaProduct?.shortDescription || homaProduct?.shortDescription}
               </p>
               <a
                 href="#ritual-packages"
@@ -526,9 +631,6 @@ export function TempleDetailPage() {
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7E0D1B]">
                       {activeProduct.productName}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#6B4A35]">
-                      {activeProduct.departmentName} · Product #{activeProduct.productId}
-                    </p>
                   </div>
                   <div className="inline-flex items-center self-start md:self-auto rounded-2xl border-2 border-[#E5BC64] bg-white px-5 py-2.5 shadow-sm">
                     <ProductPrice
@@ -638,7 +740,7 @@ export function TempleDetailPage() {
 
       <SectionSplit />
 
-      {/* 3. POOJA EXPLANATION SECTION */}
+      {/* 3. POOJA EXPLANATION SECTION (100% Dynamic from AstroVed API) */}
       <section id="pooja-details" className="py-8 sm:py-10 bg-[#FFF3DB]/45 scroll-mt-16">
         <Container>
           <div className="py-2 sm:py-4 space-y-6">
@@ -646,133 +748,95 @@ export function TempleDetailPage() {
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
                 <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
-                  {shortDeity} Pooja Procedure
+                  {poojaProduct?.productName}
                 </span>
                 <GoldFlourish className="hidden sm:block h-5 w-10" flip />
               </div>
             </div>
 
-            <div className="max-w-3xl mx-auto text-center space-y-2">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#7E0D1B]">
-                {poojaInfo.title}
-              </h2>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#3D261A]">
-                {poojaInfo.intro}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7">
-                <div className="relative pl-2">
-                  {/* Base vertical timeline track */}
-                  <div
-                    className="absolute left-[23px] top-6 bottom-6 w-[2.5px] rounded-full bg-[#E6CFA0]/60"
-                    aria-hidden="true"
-                  />
-                  {/* Live animated progress line drawing down to activePoojaStep */}
-                  <motion.div
-                    className="absolute left-[23px] top-6 w-[2.5px] origin-top rounded-full bg-gradient-to-b from-[#8E1A26] via-[#C89234] to-[#E5BC64]"
-                    animate={{
-                      height: `${(activePoojaStep / Math.max(poojaInfo.steps.length - 1, 1)) * 84}%`,
-                    }}
-                    transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                    aria-hidden="true"
-                  />
-
-                  <div className="space-y-4">
-                    {poojaInfo.steps.map((step, i) => {
-                      const isActive = i === activePoojaStep;
-                      const isCompleted = i < activePoojaStep;
-                      return (
-                        <motion.button
-                          key={step.title}
-                          type="button"
-                          onClick={() => setActivePoojaStep(i)}
-                          initial={{ opacity: 0, x: -16 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.25 }}
-                          transition={{
-                            duration: 0.35,
-                            delay: i * 0.08,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          className="relative flex w-full items-start gap-4 text-left cursor-pointer"
-                        >
-                          {/* Numbered Node: Completed (Gold) / Active (Glowing Vermilion) / Upcoming (Soft Cream) */}
-                          <motion.span
-                            animate={{
-                              scale: isActive ? 1.06 : 1,
-                            }}
-                            transition={{
-                              duration: 0.65,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className={`relative z-10 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums transition-all duration-700 ease-out ${isActive
-                              ? 'crimson-cta-gradient text-[#FFE08A] ring-4 ring-[#E5BC64]/50 shadow-[0_6px_20px_-4px_rgba(142,26,38,0.5)]'
-                              : isCompleted
-                                ? 'gold-cta-gradient text-[#3B180E] border-2 border-[#FFF9F0] shadow-sm'
-                                : 'bg-[#FFF3DB] text-[#8E5B32] border border-[#E5C98E]'
-                              }`}
-                          >
-                            {String(i + 1).padStart(2, '0')}
-                          </motion.span>
-
-                          {/* Step Card: Active / Completed / Upcoming */}
-                          <div
-                            className={`flex-1 rounded-2xl px-4 sm:px-5 py-3.5 transition-all duration-700 ease-out ${isActive
-                              ? 'border-2 border-[#C89234] bg-gradient-to-r from-[#FFF7E2] to-[#FFFDF8] shadow-[0_14px_30px_-14px_rgba(168,112,20,0.42)] -translate-y-0.5'
-                              : isCompleted
-                                ? 'border border-[#D69E3A]/80 bg-[#FFFBF2]'
-                                : 'border border-[#EAD8B5] bg-[#FFFDF9]/80 opacity-85 hover:opacity-100'
-                              }`}
-                          >
-                            <p
-                              className={`font-display text-sm sm:text-[15.5px] font-bold transition-colors duration-700 ease-out ${isActive
-                                ? 'text-[#7E0D1B]'
-                                : isCompleted
-                                  ? 'text-[#5E2A14]'
-                                  : 'text-[#4B3224]'
-                                }`}
-                            >
-                              {step.title}
-                            </p>
-                            <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#4B3224]">
-                              {step.detail}
-                            </p>
-                          </div>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-                </div>
+            {isPoojaLoading ? (
+              <div className="py-8 text-center text-sm text-[#6B4A35]">
+                Loading live Pooja details...
               </div>
+            ) : poojaProduct ? (() => {
+              const poojaParas = (poojaProduct.longDescription || '')
+                .split(/\n{2,}/)
+                .map((p) => p.trim())
+                .filter((p) => p.length > 25)
+                .slice(0, 4);
+              return (
+                <>
+                  {poojaProduct.shortDescription && (
+                    <div className="max-w-3xl mx-auto text-center">
+                      <p className="text-sm sm:text-[15px] leading-relaxed text-[#3D261A]">
+                        {poojaProduct.shortDescription}
+                      </p>
+                    </div>
+                  )}
 
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative flex items-center justify-center w-full max-w-[340px]">
-                  {/* Soft glowing golden aura */}
-                  <div
-                    className="pointer-events-none absolute inset-2 rounded-full bg-[#FFE29A]/50 blur-2xl"
-                    aria-hidden="true"
-                  />
-                  {/* Outer dashed ornamental gold ring */}
-                  <div
-                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#D69E3A]/60"
-                    aria-hidden="true"
-                  />
-                  {/* Inner circular deity medallion */}
-                  <div className="relative z-10 m-3 w-full aspect-square overflow-hidden rounded-full border-[4px] border-[#D69E3A] ring-4 ring-[#8E1A26]/15 p-1.5 bg-gradient-to-b from-[#FFE8AA] to-[#C89234] shadow-[0_22px_50px_-14px_rgba(120,74,22,0.48)]">
-                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-[#FFF6DE] bg-[#4A2F1D]">
-                      <SacredImage
-                        src={getAstroVedTempleImage(temple.slug)}
-                        fallbackSrc={getTempleArtwork(temple.slug, temple.imageKey)}
-                        alt={`${shortDeity} Pooja procedure`}
-                        className="h-full w-full object-cover object-top"
-                      />
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    {/* Left: Animated Dynamic Vertical Timeline */}
+                    <div className="lg:col-span-7">
+                      <div className="relative pl-2">
+                        <div
+                          className="absolute left-[23px] top-6 bottom-6 w-[2.5px] rounded-full bg-gradient-to-b from-[#8E1A26] via-[#C89234] to-[#E5BC64]"
+                          aria-hidden="true"
+                        />
+                        <div className="space-y-4">
+                          {poojaParas.map((para, i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ opacity: 0, x: -16 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true, amount: 0.25 }}
+                              transition={{
+                                duration: 0.45,
+                                delay: i * 0.1,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="relative flex items-start gap-4"
+                            >
+                              <span className="relative z-10 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#FFF9F0] crimson-cta-gradient text-xs font-bold text-[#FFE08A] tabular-nums shadow-sm ring-2 ring-[#E5BC64]/60">
+                                {String(i + 1).padStart(2, '0')}
+                              </span>
+                              <div className="flex-1 rounded-2xl border border-[#E5C98E] bg-[#FFFDF8] px-4 sm:px-5 py-3.5 shadow-[0_10px_24px_-16px_rgba(120,74,22,0.32)]">
+                                <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#4B3224]">
+                                  {para}
+                                </p>
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right: Circular Deity Medallion */}
+                    <div className="lg:col-span-5 flex justify-center">
+                      <div className="relative flex items-center justify-center w-full max-w-[330px]">
+                        <div
+                          className="pointer-events-none absolute inset-2 rounded-full bg-[#FFE29A]/50 blur-2xl"
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#D69E3A]/60"
+                          aria-hidden="true"
+                        />
+                        <div className="relative z-10 m-3 w-full aspect-square overflow-hidden rounded-full border-[4px] border-[#D69E3A] ring-4 ring-[#8E1A26]/15 p-1.5 bg-gradient-to-b from-[#FFE8AA] to-[#C89234] shadow-[0_22px_50px_-14px_rgba(120,74,22,0.48)]">
+                          <div className="h-full w-full overflow-hidden rounded-full border-2 border-[#FFF6DE] bg-[#4A2F1D]">
+                            <SacredImage
+                              src={getAstroVedTempleImage(temple.slug)}
+                              fallbackSrc={getTempleArtwork(temple.slug, temple.imageKey)}
+                              alt={poojaProduct.productName}
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
+                </>
+              );
+            })() : null}
 
             <div className="text-center pt-2">
               <button
@@ -790,7 +854,7 @@ export function TempleDetailPage() {
 
       <SectionSplit />
 
-      {/* 4. ABHISHEKAM EXPLANATION SECTION */}
+      {/* 4. ABHISHEKAM EXPLANATION SECTION (100% Dynamic from AstroVed API) */}
       <section id="abhishekam-details" className="py-8 sm:py-10 parchment-bg scroll-mt-16">
         <Container>
           <div className="py-2 sm:py-4 space-y-6">
@@ -798,33 +862,47 @@ export function TempleDetailPage() {
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
                 <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
-                  {shortDeity} Abhishekam Details
+                  {abhishekamProduct?.productName}
                 </span>
                 <GoldFlourish className="hidden sm:block h-5 w-10" flip />
               </div>
             </div>
 
-            {/* 2-Column Devotional Offering Cards with Droplets Icon */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              {abhishekamMediums.map((item) => (
-                <div
-                  key={item.name}
-                  className="group flex items-start gap-4 rounded-2xl border border-[#E5C98E]/80 border-l-4 border-l-[#C89234] bg-gradient-to-br from-[#FFFDF9] to-[#FFF6E3] p-5 shadow-[0_10px_26px_-16px_rgba(120,74,22,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:border-l-[#8E1A26] hover:shadow-[0_14px_30px_-14px_rgba(120,74,22,0.4)]"
-                >
-                  <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl crimson-cta-gradient text-[#FFE08A] shadow-sm transition-transform duration-200 group-hover:scale-105">
-                    <Droplets className="h-5 w-5" strokeWidth={2} />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-sm sm:text-[16px] font-bold text-[#7E0D1B] leading-snug">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-[13.5px] leading-relaxed text-[#4B3224]">
-                      {item.description}
-                    </p>
-                  </div>
+            {isAbhishekamLoading ? (
+              <div className="py-8 text-center text-sm text-[#6B4A35]">
+                Loading live Abhishekam details...
+              </div>
+            ) : abhishekamProduct ? (
+              <div className="space-y-5">
+                {abhishekamProduct.shortDescription && (
+                  <p className="max-w-3xl mx-auto text-center text-sm sm:text-[15px] leading-relaxed text-[#3D261A]">
+                    {abhishekamProduct.shortDescription}
+                  </p>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  {abhishekamProduct.variations.map((v) => (
+                    <div
+                      key={v.variationId}
+                      className="group flex items-start gap-4 rounded-2xl border border-[#E5C98E]/80 border-l-4 border-l-[#C89234] bg-gradient-to-br from-[#FFFDF9] to-[#FFF6E3] p-5 shadow-[0_10px_26px_-16px_rgba(120,74,22,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:border-l-[#8E1A26]"
+                    >
+                      <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl crimson-cta-gradient text-[#FFE08A] shadow-sm transition-transform duration-200 group-hover:scale-105">
+                        <Droplets className="h-5 w-5" strokeWidth={2} />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-sm sm:text-[16px] font-bold text-[#7E0D1B] leading-snug">
+                          {v.name}
+                        </h3>
+                        {v.typeName && (
+                          <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#4B3224]">
+                            {v.typeName} · {v.subVariations.length} duration options available
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : null}
 
             <div className="text-center pt-2">
               <button
@@ -842,7 +920,7 @@ export function TempleDetailPage() {
 
       <SectionSplit />
 
-      {/* 5. HOMA EXPLANATION SECTION */}
+      {/* 5. HOMA EXPLANATION SECTION (100% Dynamic from AstroVed API) */}
       <section id="homa-details" className="py-8 sm:py-10 bg-[#FFF3DB]/45 scroll-mt-16">
         <Container>
           <div className="py-2 sm:py-4 space-y-6">
@@ -850,88 +928,41 @@ export function TempleDetailPage() {
               <div className="inline-flex items-center gap-3">
                 <GoldFlourish className="hidden sm:block h-5 w-10" />
                 <span className="inline-block rounded-full crimson-ribbon px-7 py-1.5 font-display text-xl sm:text-2xl font-bold text-[#FBE09B]">
-                  {shortDeity} Homa Details
+                  {homaProduct?.productName || `${shortDeity} Homa`}
                 </span>
                 <GoldFlourish className="hidden sm:block h-5 w-10" flip />
               </div>
             </div>
 
-            <div className="max-w-3xl mx-auto text-center space-y-2">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#7E0D1B]">
-                {homaInfo.title}
-              </h2>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#3D261A]">
-                {homaInfo.intro}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-center font-display text-lg font-bold text-[#2B1B14] mb-5">
-                Frequency of the Homa
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                {homaInfo.frequencies.map((freq, idx) => (
-                  <div
-                    key={`${freq.label}-${idx}`}
-                    className="group relative overflow-hidden rounded-2xl border-2 border-[#E5C98E] bg-gradient-to-b from-[#FFFDF8] to-[#FFF4DD] p-5 text-center shadow-[0_12px_28px_-16px_rgba(120,74,22,0.36)] transition-all duration-200 hover:-translate-y-1 hover:border-[#C89234]"
-                  >
-                    <div
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8E1A26] via-[#F2C96B] to-[#8E1A26]"
-                      aria-hidden="true"
-                    />
-                    <span className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full crimson-cta-gradient text-[#FFE08A] shadow-sm transition-transform duration-200 group-hover:scale-110">
-                      <Flame className="h-5 w-5" strokeWidth={2} />
-                    </span>
-                    <p className="font-display text-base font-bold text-[#7E0D1B]">
-                      {freq.label}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#4B3224]">
-                      {freq.detail}
-                    </p>
-                  </div>
-                ))}
+            {isHomaLoading ? (
+              <div className="py-8 text-center text-sm text-[#6B4A35]">
+                Loading live Homa details...
               </div>
-            </div>
-
-            {/* Benefits of Homa — Royal Centered Cards (3 + 2 balanced!) */}
-            <div className="pt-2 space-y-6">
-              <h3 className="text-center font-display text-lg sm:text-xl font-bold text-[#7E0D1B]">
-                Benefits of {shortDeity} Homa
-              </h3>
-              <div className="flex flex-wrap justify-center gap-x-5 gap-y-8 pt-2 max-w-5xl mx-auto">
-                {homaInfo.benefits.map((b, idx) => (
-                  <div
-                    key={b}
-                    className="group relative flex flex-col items-center text-center w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-0.9rem)] rounded-2xl border-2 border-[#E5C98E] bg-gradient-to-b from-[#FFFDF8] to-[#FFF2D4] px-5 pt-8 pb-5 shadow-[0_14px_30px_-16px_rgba(120,74,22,0.38)] transition-all duration-200 hover:-translate-y-1 hover:border-[#C89234]"
-                  >
-                    <span className="absolute -top-5 left-1/2 -translate-x-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#FFF9F0] crimson-cta-gradient text-[#FFE08A] text-xs font-bold tabular-nums shadow-md transition-transform duration-200 group-hover:scale-110">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p className="text-sm font-medium leading-relaxed text-[#3D261A]">
-                      {b}
-                    </p>
+            ) : homaProduct ? (
+              <div className="max-w-4xl mx-auto space-y-4">
+                {homaProduct.shortDescription && (
+                  <p className="text-center font-display text-base sm:text-lg font-medium text-[#5B2711] leading-relaxed">
+                    {homaProduct.shortDescription}
+                  </p>
+                )}
+                {homaProduct.longDescription && (
+                  <div className="space-y-3 rounded-2xl border border-[#E5C98E]/80 bg-white/95 p-5 sm:p-7 shadow-xs">
+                    {homaProduct.longDescription
+                      .split(/\n{2,}/)
+                      .map((para) => para.trim())
+                      .filter(Boolean)
+                      .map((para, i) => (
+                        <p
+                          key={i}
+                          className="text-sm leading-relaxed text-[#3D261A]"
+                        >
+                          {para}
+                        </p>
+                      ))}
                   </div>
-                ))}
+                )}
               </div>
-            </div>
-
-            {/* Royal Crimson Sacred Mantra Banner */}
-            <div className="mx-auto max-w-3xl rounded-[24px] border-2 border-[#E5BC64] crimson-cta-gradient px-6 sm:px-10 py-6 text-center shadow-[0_18px_42px_-16px_rgba(126,13,27,0.5)]">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE08A]">
-                Sacred Mantra
-              </p>
-              <p className="mt-1.5 font-display italic text-xl sm:text-2xl font-bold text-[#FFF6DE]">
-                {homaInfo.mantra}
-              </p>
-              <div
-                className="mx-auto my-3 h-px w-28 bg-gradient-to-r from-transparent via-[#E5BC64]/80 to-transparent"
-                aria-hidden="true"
-              />
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#FFF0DC]/95 max-w-2xl mx-auto">
-                <strong className="text-[#FFE08A]">What you receive:</strong>{' '}
-                {homaInfo.receiveNote}
-              </p>
-            </div>
+            ) : null}
 
             <div className="text-center pt-2">
               <button

@@ -1,6 +1,6 @@
 export type RitualCategory = 'abhishekam' | 'homa' | 'pooja' | 'special';
 
-export type SupportedCurrency = 'INR' | 'USD' | 'EUR' | 'GBP' | 'SGD';
+export type SupportedCurrency = 'INR' | 'USD' | 'MYR';
 
 export interface ProductSubVariation {
   subVariationId: string;
