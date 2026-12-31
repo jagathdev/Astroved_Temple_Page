@@ -1,31 +1,27 @@
 import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { SupportedCurrency } from '../types/product';
+import { CURRENCY_COOKIE_NAME, getCurrencyFromCookie } from '../utils/currency';
 
 interface CurrencyContextValue {
   currency: SupportedCurrency;
   setCurrency: (currency: SupportedCurrency) => void;
 }
 
-const CURRENCY_STORAGE_KEY = 'astroved_temple_currency';
-
 const CurrencyContext = createContext<CurrencyContextValue | undefined>(undefined);
 
+function isSupportedCurrency(value: string | undefined): value is SupportedCurrency {
+  return (
+    value === 'INR' ||
+    value === 'USD' ||
+    value === 'MYR'
+  );
+}
+
 function getInitialCurrency(): SupportedCurrency {
-  if (typeof window === 'undefined') return 'INR';
-  try {
-    const saved = window.localStorage.getItem(CURRENCY_STORAGE_KEY);
-    if (
-      saved === 'INR' ||
-      saved === 'USD' ||
-      saved === 'EUR' ||
-      saved === 'GBP' ||
-      saved === 'SGD'
-    ) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage errors
+  const fromCookie = getCurrencyFromCookie();
+  if (isSupportedCurrency(fromCookie)) {
+    return fromCookie;
   }
   return 'INR';
 }
@@ -37,10 +33,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   const setCurrency = (next: SupportedCurrency) => {
     setCurrencyState(next);
-    try {
-      window.localStorage.setItem(CURRENCY_STORAGE_KEY, next);
-    } catch {
-      // Ignore storage errors
+    if (typeof document !== 'undefined') {
+      document.cookie = `${CURRENCY_COOKIE_NAME}=${encodeURIComponent(next)}; path=/; max-age=31536000; SameSite=Lax`;
     }
   };
 
